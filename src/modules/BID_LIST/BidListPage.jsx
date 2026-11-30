@@ -12,6 +12,7 @@ import CurrencyMonitorBar from '../../components/template/CURRENCYMONITOR/Curren
 import BidListTable from './components/BidListTable';
 import BidListSiderFilters from './components/BidListSiderFilters';
 import {PROD_AXIOS_INSTANCE} from '../../config/Api';
+import {getBidListFilters} from '../BID_PAGE/api/bids.api';
 import {BID_LIST, FILTERS} from './mock/mock';
 import dayjs from 'dayjs';
 import {useWebSocketSubscription} from "../../hooks/websockets/useWebSocketSubscription";
@@ -363,11 +364,8 @@ const BidListPage = (props) => {
 		//if (PRODMODE) {
 			const path = `${ROUTE_PREFIX}/sales/filterlist`;
 			try {
-				let response = await PROD_AXIOS_INSTANCE.post(path, {
-					_token: CSRF_TOKEN,
-				});
-				if (response.data) {
-					const filters = response.data.content;
+				const filters = await getBidListFilters();
+				if (filters) {
 					setFilterStep(filters.step);
 					setFilterProtectionProject(filters.protection_project);
 					setFilterBidType(filters.type_select);

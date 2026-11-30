@@ -23,6 +23,7 @@ import {
 	LoginOutlined,
 	MediumOutlined,
 	NotificationOutlined,
+	ProjectOutlined,
 	SwapOutlined,
 	TableOutlined,
 	TeamOutlined,
@@ -486,7 +487,10 @@ const TopMenu = (props) => {
 					<strong>ОТДЕЛ ПРОДАЖ</strong>
 				</div>
 				<Menu className="sa-main-navigation" mode="horizontal" selectedKeys={[location.pathname]} overflowedIndicator={<EllipsisOutlined />} items={[
- ...([2,3].includes(topRole) ? [{key:'/orgs',icon:<TeamOutlined />,label:<NavLink to="/orgs">Организации</NavLink>}] : []),
+ ...([2,3].includes(topRole) ? [
+  {key:'/orgs',icon:<TeamOutlined />,label:<NavLink to="/orgs">Организации</NavLink>},
+  {key:'/projects',icon:<ProjectOutlined />,label:<NavLink to="/projects">Проекты</NavLink>},
+ ] : []),
  {key:'/bids',icon:<CalendarOutlined />,label:<NavLink to="/bids">Заявки</NavLink>},
  ...([2,3].includes(topRole) ? [{key:'/price',icon:<TableOutlined />,label:<NavLink to="/price">Прайс</NavLink>}] : []),
  ...(topRole===2 ? [{key:'/curator',icon:<UserSwitchOutlined />,label:<NavLink to="/curator">Кураторство</NavLink>}] : []),

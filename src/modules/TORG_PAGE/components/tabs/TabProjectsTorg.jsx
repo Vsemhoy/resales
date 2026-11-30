@@ -2,11 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { PROD_AXIOS_INSTANCE } from '../../../../config/Api';
 import {CSRF_TOKEN, PRODMODE, ROUTE_PREFIX} from '../../../../config/config';
 import dayjs from 'dayjs';
-import { Button, Empty, Pagination, Spin } from 'antd';
+import { Alert, Button, Empty, Pagination, Spin } from 'antd';
 import { ANTD_PAGINATION_LOCALE } from '../../../../config/Localization';
 import { PlusOutlined } from '@ant-design/icons';
 import { MODAL_PROJECTS_LIST } from '../../../ORG_LIST/components/mock/MODALPROJECTSTABMOCK';
 import ProjectTabSectionTorg from '../sections/ProjectTabSectionTorg';
+import { getProjectInfo } from '../../../BID_PAGE/api/bids.api';
 
 const TabProjectsTorg = (props) => {
 
@@ -53,6 +54,8 @@ const TabProjectsTorg = (props) => {
   const [total, setTotal] = useState(1);
   const [loading, setLoading] = useState(false);
   const [newLoading, setNewLoading] = useState(false);
+  const [projectLoadError, setProjectLoadError] = useState(false);
+  const {project_id: focusedProjectId, on_edit_focused_project: openFocusedEditor} = props;
 
 
   const [userdata, setUserData] = useState(null);
@@ -91,12 +94,44 @@ const TabProjectsTorg = (props) => {
   useEffect(() => {
     if (orgId){
       setLoading(true);
+      if (focusedProjectId) {
+        const controller = new AbortController();
+        setBaseData([]);
+        setProjectLoadError(false);
+        getProjectInfo(focusedProjectId, controller.signal)
+          .then((response) => {
+            if (controller.signal.aborted) return;
+            const project = response?.content?.project;
+            if (!project || Number(project.id) !== focusedProjectId ||
+                Number(project.id_orgs) !== Number(orgId) || Number(project.deleted) !== 0) {
+              setProjectLoadError(true);
+              return;
+            }
+            setOriginalData([JSON.parse(JSON.stringify(project))]);
+            setBaseData([project]);
+          })
+          .catch(() => {
+            if (!controller.signal.aborted) setProjectLoadError(true);
+          })
+          .finally(() => {
+            if (!controller.signal.aborted) setLoading(false);
+          });
+        return () => controller.abort();
+      }
+      setProjectLoadError(false);
       const timer = setTimeout(() => {
         get_projects_data_action();
       }, 1000);
 		return () => clearTimeout(timer);
     };
-  }, [orgId, currentPage, onPage]);
+  }, [orgId, currentPage, onPage, focusedProjectId]);
+
+  const focusedProject = focusedProjectId && baseData.find(item => Number(item.id) === focusedProjectId);
+  const canOpenFocusedEditor = Boolean(props.active_tab && props.main_data?.id &&
+    focusedProject && canEditProject(focusedProject));
+  useEffect(() => {
+    if (canOpenFocusedEditor) openFocusedEditor?.(focusedProjectId);
+  }, [canOpenFocusedEditor, focusedProjectId, openFocusedEditor]);
 
 
   // Сброс временных при входе в режим редактирования
@@ -279,7 +314,7 @@ const get_projects_data_action = async () => {
 					<div className={'sa-orgtab-container'}>
 						<div className={'sa-pa-6 sa-flex-space'} style={{ paddingTop: '9px' }}>
 							<div>
-								{editMode && (
+								{editMode && !focusedProjectId && (
 									<Button
 										type={'primary'}
 										icon={<PlusOutlined />}
@@ -324,7 +359,7 @@ const get_projects_data_action = async () => {
                       can_edit_project={canEditProject(item)}
                       org_id={orgId}
                       data={item}
-                      collapsed={true}
+                      collapsed={Number(item.id) !== focusedProjectId}
                       key={ "prototas_" +  item.id }
                       // on_change={props.on_change_section}
                       // on_delete={handleDeleteNewItem}
@@ -336,11 +371,12 @@ const get_projects_data_action = async () => {
                   ))}
                 </div>
               )}
-              {baseData.length === 0 && tempData.length === 0 && (
+              {projectLoadError && <Alert type="error" showIcon message="Не удалось открыть проект" />}
+              {!loading && !projectLoadError && baseData.length === 0 && tempData.length === 0 && (
                 <Empty />
               )}
             </div>
-						<div className="ui-pagination sa-orgtab-pagination-bottom sa-orgpage-tab-pagination">
+						{!focusedProjectId && <div className="ui-pagination sa-orgtab-pagination-bottom sa-orgpage-tab-pagination">
 							<Pagination
 								disabled={editMode}
 								size={'small'}
@@ -355,7 +391,7 @@ const get_projects_data_action = async () => {
 									if (on !== onPage) setOnPage(on);
 								}}
 							/>
-						</div>
+						</div>}
 					</div>
 				</Spin>
 

@@ -15,6 +15,7 @@ import './assets/common-theme-adoption.css';
 
 import TopMenu from './components/template/topmenu/TopMenu';
 import OrgListPage from './modules/ORG_LIST/OrgListPage';
+import ProjectListPage from './modules/PROJECT_LIST/ProjectListPage';
 
 import BidListPage from './modules/BID_LIST/BidListPage';
 import BidPage from './modules/BID_PAGE/BidPage';
@@ -69,6 +70,7 @@ const getInitialPageTheme = () => {
 const PAGE_TITLE_RULES = [
     { path: /^\/manager-substitutions$/, title: 'Замещения менеджеров' },
 	{ path: /^\/orgs$/, title: '🏢 Организации' },
+	{ path: /^\/projects$/, title: 'Проекты' },
 	{ path: /^\/orgs\/[^/]+$/, title: '🏢 Организация' },
 	{ path: /^\/torgs\/[^/]+$/, title: '🏢 Организация' },
 	{ path: /^\/bids$/, title: '🧾 Заявки' },
@@ -229,6 +231,10 @@ export const App = () => {
 
                                     <Route path={'/orgs'} element={<OrgListPage userdata={userdata} />} />
                                     <Route path="/orgs" element={<OrgListPage userdata={userdata} />} />
+                                    <Route
+                                        path="/projects"
+                                        element={pageTheme === 'main' ? <ProjectListPage userdata={userdata} /> : <Navigate to="/orgs" replace />}
+                                    />
 
                                     <Route
                                         path={'/orgs/:item_id'}
