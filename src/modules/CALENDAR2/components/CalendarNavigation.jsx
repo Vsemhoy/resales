@@ -3,12 +3,13 @@
  * 
  * Навигация по календарю
  * 
- * [День][Неделя][Месяц][Квартал]     ◀ Декабрь 2025 ▶   [Сегодня]
+ * [Фильтры] [Сегодня]      ◀ Декабрь 2025 ▶      [День][Неделя][Месяц]
  */
 
 import React from 'react';
 import { Button, DatePicker, Segmented } from 'antd';
-import { DownOutlined, LeftOutlined, RightOutlined, UpOutlined } from '@ant-design/icons';
+import { CaretLeftFilled, CaretRightFilled, FilterOutlined } from '@ant-design/icons';
+import dayjs from 'dayjs';
 import { VIEW_MODES, VIEW_MODE_LABELS } from './hooks/UseCalendarFilters';
 
 const CalendarNavigation = ({
@@ -45,55 +46,70 @@ const CalendarNavigation = ({
     }
   };
 
+  const dateLabel = viewMode === VIEW_MODES.DAY ? selectedDate.format('DD.MM.YYYY') : periodTitle;
+  const isToday = selectedDate.isSame(dayjs(), 'day');
+
   return (
-    <div className="calendar-navigation">
-      {/* Переключатель режима */}
-      <div className="calendar-nav-modes">
-        <Segmented
-          value={viewMode}
-          onChange={onViewModeChange}
-          options={viewOptions}
-        />
+    <div className="calendar-navigation" role="group" aria-label="Навигация календаря">
+      <div className="calendar-nav-actions">
+        <Button
+          type="primary"
+          className="calendar-nav-filter-button"
+          icon={<FilterOutlined aria-hidden="true" />}
+          aria-expanded={filtersVisible}
+          aria-controls={filtersVisible ? 'calendar-filters-panel' : undefined}
+          onClick={onToggleFilters}
+        >
+          Фильтры
+        </Button>
+        <Button color="default" variant="filled" className="calendar-nav-today" onClick={onToday}>Сегодня</Button>
       </div>
 
       {/* Навигация по периоду */}
       <div className="calendar-nav-period">
         <Button
           type="text"
-          icon={<LeftOutlined />}
+          icon={<CaretLeftFilled />}
           onClick={onPrev}
           className="calendar-nav-arrow"
+          aria-label="Предыдущий период"
         />
         
         <DatePicker
           key={viewMode}
-          className="calendar-nav-datepicker"
+          className={`calendar-nav-datepicker calendar-nav-datepicker--${viewMode}`}
           value={selectedDate}
           picker={pickerByViewMode[viewMode]}
-          format={() => periodTitle}
+          format={() => dateLabel}
+          aria-label="Выбрать дату"
           allowClear={false}
           inputReadOnly
-          placeholder={periodTitle}
+          variant="borderless"
+          placeholder={dateLabel}
           onChange={handleDateChange}
         />
-        
+        <span
+          className="calendar-nav-today-dot"
+          title={isToday ? 'Сегодня' : undefined}
+          aria-hidden="true"
+          hidden={!isToday}
+        />
         <Button
           type="text"
-          icon={<RightOutlined />}
+          icon={<CaretRightFilled />}
           onClick={onNext}
           className="calendar-nav-arrow"
+          aria-label="Следующий период"
         />
       </div>
 
-      {/* Кнопка "Сегодня" */}
-      <div className="calendar-nav-today">
-        <Button onClick={onToday}>
-          Сегодня
-        </Button>
-        <Button onClick={onToggleFilters}>
-          <span>Фильтры</span>
-          {filtersVisible ? <UpOutlined /> : <DownOutlined />}
-        </Button>
+      <div className="calendar-nav-modes">
+        <Segmented
+          aria-label="Вид календаря"
+          value={viewMode}
+          onChange={onViewModeChange}
+          options={viewOptions}
+        />
       </div>
     </div>
   );

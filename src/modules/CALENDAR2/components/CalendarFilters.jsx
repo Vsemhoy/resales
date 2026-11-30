@@ -14,6 +14,7 @@ import React, { useMemo } from 'react';
 import { Select, Checkbox, Tag, Space } from 'antd';
 import { UserOutlined, FilterOutlined } from '@ant-design/icons';
 import { getEventTypeById } from './mock/CALENDARMOCK';
+import { ShortName } from '../../../components/helpers/TextHelpers';
 
 const { Option } = Select;
 
@@ -51,7 +52,7 @@ const CalendarFilters = ({
   const userOptions = useMemo(() => {
     return users.map(user => ({
       value: user.user_id,
-      label: `${user.user_surname} ${user.user_name[0]}.${user.user_patronymic[0]}.`,
+      label: ShortName(user.user_surname, user.user_name, user.user_patronymic)?.trim() || String(user.user_id),
       fullName: `${user.user_surname} ${user.user_name} ${user.user_patronymic}`,
       department: user.department_name,
       isCurrentUser: user.user_id === currentUserId,
@@ -121,9 +122,9 @@ const CalendarFilters = ({
         <div className="calendar-filter-item">
           <label className="calendar-filter-label">Филиал</label>
           <Select
+            aria-label="Филиал"
             value={companyId}
             onChange={onCompanyChange}
-            style={{ width: 180 }}
             disabled={!isAdmin && companies.length <= 1}
           >
             {companies.map(company => (
@@ -140,12 +141,12 @@ const CalendarFilters = ({
             <UserOutlined /> Сотрудники
           </label>
           <Select
+            aria-label="Сотрудники"
             mode="multiple"
             value={userIds}
             onChange={onUsersChange}
             loading={usersLoading}
             placeholder="Выберите сотрудников"
-            style={{ minWidth: 250, maxWidth: 400 }}
             allowClear={isAdmin}
             maxTagCount={2}
             maxTagPlaceholder={(omittedValues) => `+${omittedValues.length}`}
@@ -180,11 +181,11 @@ const CalendarFilters = ({
             <FilterOutlined /> Типы событий
           </label>
           <Select
+            aria-label="Типы событий"
             mode="multiple"
             value={types}
             onChange={handleTypesChange}
             placeholder="Типы событий"
-            style={{ minWidth: 200, maxWidth: 350 }}
             maxTagCount={2}
             maxTagPlaceholder={(omittedValues) => `+${omittedValues.length}`}
             tagRender={tagRender}

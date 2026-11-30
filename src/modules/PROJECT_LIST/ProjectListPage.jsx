@@ -105,7 +105,7 @@ const columns = [
         render: (bidIds) => <RelatedBidLinks bidIds={bidIds} />,
     },
 ];
-const filterKeys = columns.map(({field, filterKey = field}) => filterKey);
+const filterKeys = ['search_all', ...columns.map(({field, filterKey = field}) => filterKey)];
 const sortKeys = new Set(columns.map(({field}) => field));
 
 function readSortOrders(sortParam) {
@@ -425,6 +425,15 @@ function ProjectList({scope, user}) {
                         />
                     </Tooltip>
                 </div>
+                <Input
+                    className="sa-org-global-search sa-project-global-search"
+                    placeholder="Поиск по всем параметрам"
+                    aria-label="Поиск по всем параметрам"
+                    value={filters.search_all ?? ''}
+                    onChange={event => changeFilters({search_all: event.target.value})}
+                    maxLength={250}
+                    allowClear
+                />
             </header>
             <Layout className="sa-org-list-layout sa-project-list-layout" hasSider={filtersOpen}>
                 {filtersOpen && (

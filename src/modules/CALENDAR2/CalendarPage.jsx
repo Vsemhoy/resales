@@ -7,14 +7,10 @@
  * ┌─────────────────────────────────────────────────────────────────┐
  * │ Заголовок                                                       │
  * ├─────────────────────────────────────────────────────────────────┤
- * │ Фильтры: филиал, сотрудники, типы, с комментами                 │
- * ├─────────────────────────────────────────────────────────────────┤
- * │ Минимап (heatmap за год)                                        │
- * ├─────────────────────────────────────────────────────────────────┤
- * │ [День][Неделя][Месяц][Квартал]     ◀ Декабрь 2025 ▶   [Сегодня] │
+ * │ [Фильтры] [Сегодня]     ◀ Декабрь 2025 ▶   [День][Неделя][Месяц]│
  * ├─────────────────────────────────────────┬───────────────────────┤
  * │                                         │                       │
- * │           Сетка календаря               │      Sidebar          │
+ * │ Фильтры   Сетка календаря               │      Sidebar          │
  * │                                         │   (просмотр события)  │
  * │                                         │                       │
  * └─────────────────────────────────────────┴───────────────────────┘
@@ -323,35 +319,6 @@ const CalendarPage = ({ userdata }) => {
         <h1 className="calendar-page-title">📅 Календарь событий</h1>
       </div>
 
-      {/* Фильтры */}
-      <div className={`calendar-top-row ${filtersVisible ? 'is-open' : 'is-closed'}`}>
-        <CalendarFilters
-          companyId={filters.companyId}
-          userIds={filters.userIds}
-          types={filters.types}
-          hasComments={filters.hasComments}
-          onCompanyChange={filters.setCompanyId}
-          onUsersChange={filters.setUserIds}
-          onTypesChange={filters.setTypes}
-          onHasCommentsChange={filters.setHasComments}
-          companies={companies}
-          users={users}
-          usersLoading={usersLoading}
-          currentUserId={filters.currentUserId}
-          isAdmin={filters.isAdmin}
-          event_types={eventsTypes}
-          // myCompanyId={userdata.user.id_company}
-        />
-
-        {/* Минимап (Heatmap) */}
-        <CalendarHeatmap
-          data={heatmapData}
-          year={dayjs().year()}
-          selectedDate={filters.selectedDate}
-          onDateClick={handleHeatmapClick}
-        />
-      </div>
-
       <CalendarNavigation
         viewMode={filters.viewMode}
         periodTitle={filters.periodTitle}
@@ -370,6 +337,33 @@ const CalendarPage = ({ userdata }) => {
 
       {/* Основной контент */}
       <div className="calendar-page-content">
+        {filtersVisible && (
+          <aside className="calendar-filter-panel" id="calendar-filters-panel" aria-labelledby="calendar-filters-heading">
+            <div id="calendar-filters-heading" className="calendar-filter-panel-heading">Фильтры календаря</div>
+            <CalendarFilters
+              companyId={filters.companyId}
+              userIds={filters.userIds}
+              types={filters.types}
+              hasComments={filters.hasComments}
+              onCompanyChange={filters.setCompanyId}
+              onUsersChange={filters.setUserIds}
+              onTypesChange={filters.setTypes}
+              onHasCommentsChange={filters.setHasComments}
+              companies={companies}
+              users={users}
+              usersLoading={usersLoading}
+              currentUserId={filters.currentUserId}
+              isAdmin={filters.isAdmin}
+              event_types={eventsTypes}
+            />
+            <CalendarHeatmap
+              data={heatmapData}
+              year={dayjs().year()}
+              selectedDate={filters.selectedDate}
+              onDateClick={handleHeatmapClick}
+            />
+          </aside>
+        )}
         {/* Сетка календаря */}
         <div className={`calendar-grid-wrapper ${sidebarVisible ? 'with-sidebar' : ''}`}>
           <Spin spinning={loading}>

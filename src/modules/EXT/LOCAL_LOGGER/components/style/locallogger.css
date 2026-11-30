@@ -86,8 +86,9 @@
 
 .sa-loclog-heatmap-label {
   font-size: 14px;
+  font-weight: 400;
   color: #666;
-  margin-bottom: 8px;
+  margin: 0 0 8px;
 }
 
 .sa-loclog-heatmap-grid {
@@ -162,7 +163,7 @@
 .sa-log-cog-panel-header {
   font-size: 16px;
   font-weight: 600;
-  margin-bottom: 16px;
+  margin: 0 0 16px;
   padding-bottom: 8px;
   border-bottom: 1px solid #e8e8e8;
   color: #333;
@@ -244,7 +245,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  width: 100%;
   padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
   cursor: pointer;
   gap: 16px;
 }
@@ -531,4 +538,351 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-gap: 12px;
+}
+
+html[data-page-theme="main"] .sa-loclog-page {
+  --loclog-columns: 105px minmax(190px, 1fr) minmax(0, 3fr) 165px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--ui-nav-height));
+  min-height: 0;
+  padding: 0 var(--ui-bar-gutter) var(--ui-bar-gutter);
+  background: var(--ui-alt-row);
+  color: var(--ui-text);
+  font-family: var(--ui-font);
+}
+
+html[data-page-theme="main"] .sa-loclog-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ui-bar-gap);
+  min-height: var(--ui-pagebar-height);
+  margin: 0 calc(-1 * var(--ui-bar-gutter)) var(--ui-bar-gap);
+  padding: 5px var(--ui-bar-gutter);
+  background: var(--ui-surface);
+  border-bottom: 1px solid var(--ui-bar-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-page-theme="main"] .sa-loclog-name {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: var(--ui-page-title-size);
+  font-weight: 500;
+  text-align: center;
+}
+
+html[data-page-theme="main"] .sa-loclog-title {
+  grid-column: 1;
+  grid-row: 1;
+  gap: var(--ui-bar-gap);
+}
+
+html[data-page-theme="main"] .sa-loclog-stats {
+  font-size: var(--ui-heading-size);
+}
+
+html[data-page-theme="main"] .sa-loclog-actions {
+  justify-content: flex-end;
+}
+
+html[data-page-theme="main"] :is(.sa-loclog-actions, .sa-loclog-toolbar) .ant-btn {
+  height: 30px;
+  border-radius: 3px;
+  font-size: var(--ui-heading-size);
+}
+
+html[data-page-theme="main"] .sa-loclog-heatmap {
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr);
+  gap: var(--ui-bar-gap);
+  margin: 0 0 var(--ui-bar-gap);
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-page-theme="main"] :is(.sa-loclog-heatmap-container, .sa-log-cog-panel) {
+  box-sizing: border-box;
+  min-width: 0;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  outline: none;
+  box-shadow: none;
+}
+
+html[data-page-theme="main"] :is(.sa-loclog-heatmap-label, .sa-log-cog-panel-header, .sa-loclog-columns) {
+  min-height: var(--ui-heading-height);
+  margin: 0;
+  padding: 0;
+  background: var(--ui-heading-bg);
+  color: var(--ui-heading-text);
+  border: 0;
+  font-size: var(--ui-heading-size);
+  font-weight: var(--ui-heading-weight);
+}
+
+html[data-page-theme="main"] :is(.sa-loclog-heatmap-label, .sa-log-cog-panel-header) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html[data-page-theme="main"] :is(.sa-loclog-heatmap-body, .sa-log-cog-panel-body) {
+  padding: var(--ui-card-padding);
+}
+
+html[data-page-theme="main"] .sa-log-cog-panel-item {
+  padding-bottom: var(--ui-bar-gap);
+}
+
+html[data-page-theme="main"] :is(.sa-log-cog-panel-label, .sa-log-cog-panel-label .ant-checkbox + span) {
+  color: var(--ui-text);
+  font-size: var(--ui-heading-size) !important;
+}
+
+html[data-page-theme="main"] .sa-log-cog-panel-label .ant-checkbox-inner {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+html[data-page-theme="main"] .sa-log-cog-panel-label .ant-checkbox-inner::after {
+  width: 5px;
+  height: 8px;
+  left: 22%;
+}
+
+html[data-page-theme="main"] .sa-loclog-toolbar {
+  margin: 0;
+  padding: 5px var(--ui-bar-gutter);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-bottom: 0;
+  border-radius: 0;
+}
+
+html[data-page-theme="main"] .sa-loclog-date-control {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-divider);
+  border-radius: 3px;
+}
+
+html[data-page-theme="main"] .sa-loclog-date-control:focus-within {
+  border-color: var(--ui-heading-bg);
+}
+
+html[data-page-theme="main"] .sa-loclog-toolbar .sa-loclog-date-control .ant-btn {
+  width: 30px;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  color: var(--sk-active-button);
+}
+
+html[data-page-theme="main"] .sa-loclog-date-control .ant-btn:hover {
+  background: var(--ui-hover-row);
+}
+
+html[data-page-theme="main"] .sa-loclog-date-control .ant-btn:focus-visible {
+  outline: 2px solid var(--ui-heading-bg);
+  outline-offset: -2px;
+}
+
+html[data-page-theme="main"] .sa-loclog-date-control .ant-picker {
+  height: 30px;
+  margin: 0;
+  padding-block: 0;
+}
+
+html[data-page-theme="main"] .sa-loclog-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: 0;
+}
+
+html[data-page-theme="main"] :is(.sa-loclog-columns, .sa-loclog-item-header) {
+  display: grid;
+  grid-template-columns: var(--loclog-columns);
+  gap: 0;
+}
+
+html[data-page-theme="main"] .sa-loclog-columns {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+html[data-page-theme="main"] :is(.sa-loclog-columns, .sa-loclog-item-header) > span {
+  min-width: 0;
+}
+
+html[data-page-theme="main"] .sa-loclog-columns > span {
+  display: grid;
+  place-items: center;
+  padding: var(--ui-cell-padding);
+  border-inline-end: 1px solid var(--ui-heading-divider);
+}
+
+html[data-page-theme="main"] .sa-loclog-item-header {
+  min-height: var(--ui-row-height);
+  align-items: stretch;
+  padding: 0;
+}
+
+html[data-page-theme="main"] :is(.sa-loclog-item-left, .sa-loclog-item-left > .sa-flex) {
+  display: contents;
+}
+
+html[data-page-theme="main"] :is(.sa-loc-comid, .sa-loclog-type-tag, .sa-loclog-item-company) {
+  align-self: center;
+}
+
+html[data-page-theme="main"] .sa-loc-comid {
+  color: inherit;
+  font-size: inherit;
+  font-weight: 400;
+}
+
+html[data-page-theme="main"] .sa-loclog-type-tag {
+  justify-self: start;
+  margin: 0 8px;
+  max-width: calc(100% - 16px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-page-theme="main"] .sa-loclog-item-company {
+  padding: var(--ui-cell-padding);
+}
+
+html[data-page-theme="main"] .sa-loclog-item-company strong {
+  font-weight: 400;
+}
+
+html[data-page-theme="main"] .sa-loclog-item-right {
+  width: auto;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ui-cell-padding);
+}
+
+html[data-page-theme="main"] .sa-loclog-item-datetime {
+  flex-direction: row;
+  gap: 6px;
+  min-width: 0;
+  font-size: inherit;
+  white-space: nowrap;
+}
+
+html[data-page-theme="main"] .sa-loclog-item-date {
+  color: inherit;
+}
+
+html[data-page-theme="main"] .sa-loclog-item {
+  border-bottom: 1px solid var(--ui-divider);
+}
+
+html[data-page-theme="main"] .sa-loclog-item:nth-child(even) {
+  background: var(--ui-alt-row);
+}
+
+html[data-page-theme="main"] .sa-loclog-item-header:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: var(--ui-hover-row);
+}
+
+html[data-page-theme="main"] .sa-loclog-item-header:focus-visible {
+  outline: 2px solid var(--ui-heading-bg);
+  outline-offset: -2px;
+}
+
+html[data-page-theme="main"] .sa-loclog-item-body {
+  background: var(--ui-surface);
+  border-color: var(--ui-divider);
+}
+
+html[data-page-theme="main"] .sa-loclog-paginate {
+  margin: 0;
+  padding: var(--ui-pagination-padding);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-top: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-page-theme="main"] .sa-loclog-paginate .ant-pagination {
+  justify-content: flex-end;
+}
+
+html[data-page-theme="main"] .sa-loclog-paginate .ant-pagination-total-text {
+  margin-inline-end: auto;
+}
+
+@media (max-width: 1000px) {
+  html[data-page-theme="main"] .sa-loclog-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  html[data-page-theme="main"] .sa-loclog-name {
+    grid-column: 1 / -1;
+  }
+
+  html[data-page-theme="main"] .sa-loclog-title {
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 700px), (max-height: 650px) {
+  html[data-page-theme="main"] .sa-loclog-page {
+    height: auto;
+    min-height: calc(100dvh - var(--ui-nav-height));
+  }
+
+  html[data-page-theme="main"] .sa-loclog-content {
+    min-height: 180px;
+    overflow: visible;
+  }
+
+  html[data-page-theme="main"] .sa-loclog-columns {
+    position: static;
+  }
+}
+
+@media (max-width: 700px) {
+  html[data-page-theme="main"] :is(.sa-loclog-header, .sa-loclog-heatmap) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-page-theme="main"] .sa-loclog-actions {
+    justify-content: flex-start;
+  }
+
+  html[data-page-theme="main"] .sa-loclog-columns {
+    display: none;
+  }
+
+  html[data-page-theme="main"] .sa-loclog-item-header {
+    grid-template-columns: 68px minmax(0, 1fr) auto;
+    padding: 4px 0;
+  }
+
+  html[data-page-theme="main"] .sa-loclog-type-tag {
+    grid-column: 2 / -1;
+  }
+
+  html[data-page-theme="main"] .sa-loclog-item-company {
+    grid-column: 1 / 3;
+  }
+
+  html[data-page-theme="main"] .sa-loclog-item-right {
+    justify-content: flex-end;
+  }
 }

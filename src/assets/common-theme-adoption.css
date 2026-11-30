@@ -1642,20 +1642,16 @@ html[data-page-theme="main"] .calendar-page {
 	gap: 0;
 }
 
-html[data-page-theme="main"] .calendar-page-content,
+html[data-page-theme="main"] .calendar-page-content {
+	gap: 0;
+}
+
 html[data-page-theme="main"] .reports-page-content {
 	gap: var(--ui-bar-gap);
 }
 
-html[data-page-theme="main"] .calendar-top-row {
-	gap: var(--ui-bar-gap);
-	margin: 0 0 var(--ui-bar-gap);
-	padding: 5px var(--ui-bar-gutter);
-	background: var(--ui-surface);
-	border: 0;
-	border-bottom: 1px solid var(--ui-bar-border);
-	border-radius: var(--ui-card-radius);
-	box-shadow: var(--ui-card-shadow);
+html[data-page-theme="main"] .calendar-navigation {
+	margin-inline: calc(-1 * var(--ui-bar-gutter));
 }
 
 html[data-page-theme="main"] :is(.calendar-page-title, .reports-page-title) {
@@ -1687,16 +1683,9 @@ html[data-page-theme="main"] .reports-page-title {
 	justify-self: center;
 }
 
-html[data-page-theme="main"] :is(.calendar-top-row, .reports-filters) {
+html[data-page-theme="main"] .reports-filters {
 	background: var(--ui-surface);
 	border: 1px solid var(--ui-border);
-	border-radius: var(--ui-card-radius);
-	box-shadow: var(--ui-card-shadow);
-}
-
-html[data-page-theme="main"] .calendar-top-row {
-	border: 0;
-	border-bottom: 1px solid var(--ui-bar-border);
 	border-radius: var(--ui-card-radius);
 	box-shadow: var(--ui-card-shadow);
 }
@@ -2000,7 +1989,7 @@ html[data-page-theme="main"] .sa-form-frame {
 	font-family: var(--ui-font);
 }
 
-html[data-page-theme="main"] :is(.sa-loclog-page, .manager-substitutions) {
+html[data-page-theme="main"] .manager-substitutions {
 	box-sizing: border-box;
 	min-height: calc(100vh - var(--ui-nav-height));
 	padding: 0 var(--ui-bar-gutter) var(--ui-bar-gutter);
@@ -2009,7 +1998,7 @@ html[data-page-theme="main"] :is(.sa-loclog-page, .manager-substitutions) {
 	font-family: var(--ui-font);
 }
 
-html[data-page-theme="main"] :is(.sa-loclog-header, .manager-substitutions-header) {
+html[data-page-theme="main"] .manager-substitutions-header {
 	box-sizing: border-box;
 	min-height: var(--ui-pagebar-height);
 	margin: 0 calc(-1 * var(--ui-bar-gutter)) var(--ui-bar-gap);
@@ -2028,14 +2017,6 @@ html[data-page-theme="main"] .manager-substitutions-header .ant-typography {
 
 html[data-page-theme="main"] .manager-substitutions-dates {
 	gap: var(--ui-bar-gap);
-}
-
-html[data-page-theme="main"] .sa-loclog-toolbar {
-	margin: 0 calc(-1 * var(--ui-bar-gutter)) var(--ui-bar-gap);
-	padding: 5px var(--ui-bar-gutter);
-	background: var(--ui-surface);
-	border-bottom: 1px solid var(--ui-bar-border);
-	border-radius: var(--ui-card-radius);
 }
 
 html[data-page-theme="main"] :is(.sa-regions-header, .sa-regtown-header) {
@@ -2468,6 +2449,11 @@ html[data-page-theme="main"] .sa-project-list-actions .ant-btn {
     height: 30px;
     border-radius: 3px;
 }
+html[data-page-theme="main"] .sa-project-global-search {
+    position: absolute;
+    inset-inline-end: var(--ui-bar-gutter);
+    max-width: 36%;
+}
 html[data-page-theme="main"] .sa-project-filter-toggle.ant-btn {
     width: 190px;
     font-size: var(--ui-heading-size);
@@ -2501,6 +2487,10 @@ html[data-page-theme="main"] .sa-project-list-layout .sider-unit-control > * {
     }
     html[data-page-theme="main"] .sa-project-list-actions {
         position: static;
+    }
+    html[data-page-theme="main"] .sa-project-global-search {
+        position: static;
+        max-width: 100%;
     }
     html[data-page-theme="main"] .sa-project-list-layout.ant-layout-has-sider {
         flex-direction: column;

@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import { formLogger, LOG_TYPE_CONFIG } from '../../../components/helpers/FormLogger';
 import { ANTD_PAGINATION_LOCALE } from '../../../config/Localization';
+import { usePageTheme } from '../../../context/PageThemeContext';
 import { 
   Button, DatePicker, Input, Pagination, Select, Space, Tag, 
   Tooltip, Modal, Collapse, Empty, Spin, Popconfirm, message, 
@@ -39,6 +40,7 @@ const typeSelects = [
 ];
 
 const LocalLogger = ({ userdata }) => {
+  const isCommonTheme = usePageTheme() === 'main';
   // Инициализация пользователя
   useEffect(() => {
     formLogger.setUser(
@@ -185,12 +187,35 @@ const LocalLogger = ({ userdata }) => {
     setFilters({ name: '', comId: '', types: [], date: null });
   };
 
+  const ToolbarContainer = isCommonTheme ? 'div' : Affix;
+  const pagination = (
+    <div className="sa-loclog-paginate">
+      <Pagination
+        size={isCommonTheme ? 'default' : 'small'}
+        responsive={isCommonTheme}
+        current={currentPage}
+        pageSize={onPage}
+        pageSizeOptions={[25, 50, 100]}
+        locale={ANTD_PAGINATION_LOCALE}
+        showQuickJumper
+        total={total}
+        showTotal={(t) => `Записей: ${t}`}
+        onChange={(page, pageSize) => {
+          setCurrentPage(page);
+          setOnPage(pageSize);
+        }}
+        disabled={loading}
+      />
+    </div>
+  );
+
   return (
-    <div className="sa-loclog-page">
+    <main className="sa-loclog-page">
       {/* Заголовок и статистика */}
-      <div className="sa-loclog-header">
+      <header className="sa-loclog-header">
+        {isCommonTheme && <h1 className="sa-loclog-name">Локальные логи</h1>}
         <div className="sa-loclog-title">
-          <span className="sa-loclog-name">📊 Star-Logger</span>
+          {!isCommonTheme && <span className="sa-loclog-name">📊 Star-Logger</span>}
           {stats && (
             <span className="sa-loclog-stats">
               Записей: {stats.totalLogs} | 
@@ -206,8 +231,8 @@ const LocalLogger = ({ userdata }) => {
             </Tag>
           )}
         </div>
-        <Space>
-          <Button icon={<ReloadOutlined />} onClick={() => loadData()}>
+        <Space className="sa-loclog-actions" wrap>
+          <Button type={isCommonTheme ? 'primary' : 'default'} icon={<ReloadOutlined />} onClick={() => loadData()}>
             Обновить
           </Button>
           <Button icon={<DownloadOutlined />} onClick={handleExport}>
@@ -225,7 +250,7 @@ const LocalLogger = ({ userdata }) => {
             Очистить всё
           </Button>
         </Space>
-      </div>
+      </header>
 
       {/* Heatmap + Настройки */}
       <div className="sa-loclog-heatmap">
@@ -245,15 +270,15 @@ const LocalLogger = ({ userdata }) => {
       </div>
 
       {/* Фильтры */}
-      <Affix offsetTop={1} >
-      <div className="sa-loclog-toolbar">
-        <Space size="middle" wrap>
+      <ToolbarContainer {...(!isCommonTheme && {offsetTop: 1})}>
+      <div className="sa-loclog-toolbar" role="group" aria-label="Фильтры локальных логов">
+        <Space size={isCommonTheme ? 'small' : 'middle'} wrap>
           <Input
             allowClear
             value={filters.comId}
             placeholder="ID компании"
             onChange={(e) => handleFilterChange('comId', e.target.value)}
-            style={{ width: 120 }}
+            style={{ width: isCommonTheme ? 145 : 120 }}
           />
           <Input
             allowClear
@@ -272,48 +297,47 @@ const LocalLogger = ({ userdata }) => {
             style={{ minWidth: 250 }}
             maxTagCount={2}
           />
-          <Space.Compact>
-            <Button icon={<CaretLeftOutlined />} onClick={() => moveDate(-1)} />
+          <Space.Compact className="sa-loclog-date-control" role="group" aria-label="Фильтр по дате">
+            <Button
+              type={isCommonTheme ? 'text' : 'default'}
+              aria-label="Предыдущий день"
+              icon={<CaretLeftOutlined />}
+              onClick={() => moveDate(-1)}
+            />
             <DatePicker
               allowClear
+              aria-label="Дата"
+              variant={isCommonTheme ? 'borderless' : undefined}
+              format={isCommonTheme ? 'DD.MM.YYYY' : undefined}
               value={filters.date}
               onChange={(date) => handleFilterChange('date', date)}
               style={{ width: 140 }}
               placeholder="Дата"
             />
-            <Button icon={<CaretRightOutlined />} onClick={() => moveDate(1)} />
+            <Button
+              type={isCommonTheme ? 'text' : 'default'}
+              aria-label="Следующий день"
+              icon={<CaretRightOutlined />}
+              onClick={() => moveDate(1)}
+            />
           </Space.Compact>
         </Space>
       </div>
-      </Affix>
+      </ToolbarContainer>
 
-<div style={{ position: 'static', transform: 'none' }}>
-  <Affix offsetTop={60}>
-      {/* Пагинация */}
-      <div className="sa-loclog-paginate">
-        <Pagination
-          size="small"
-          current={currentPage}
-          pageSize={onPage}
-          pageSizeOptions={[25, 50, 100]}
-          locale={ANTD_PAGINATION_LOCALE}
-          showQuickJumper
-          total={total}
-          showTotal={(t) => `Записей: ${t}`}
-          onChange={(page, pageSize) => {
-            setCurrentPage(page);
-            setOnPage(pageSize);
-          }}
-          disabled={loading}
-        />
-      </div>
-
-      </Affix>
-      </div>
+      {!isCommonTheme && <Affix offsetTop={60}>{pagination}</Affix>}
 
       {/* Контент */}
-      <Spin spinning={loading}>
-        <div className="sa-loclog-content">
+      <section className="sa-loclog-content" aria-label="Записи журнала">
+        {isCommonTheme && (
+          <div className="sa-loclog-columns" aria-hidden="true">
+            <span>ID компании</span>
+            <span>Тип действия</span>
+            <span>Название компании</span>
+            <span>Дата и время</span>
+          </div>
+        )}
+        <Spin spinning={loading}>
           {logs.length === 0 ? (
             <Empty description="Нет записей" />
           ) : (
@@ -321,8 +345,9 @@ const LocalLogger = ({ userdata }) => {
               <LogItem key={item.id} log={item} />
             ))
           )}
-        </div>
-      </Spin>
+        </Spin>
+      </section>
+      {isCommonTheme && pagination}
 
       {/* Модал очистки */}
       <Modal
@@ -346,7 +371,7 @@ const LocalLogger = ({ userdata }) => {
           />
         </Space>
       </Modal>
-    </div>
+    </main>
   );
 };
 
@@ -379,10 +404,11 @@ const SettingsPanel = ({ settings, health, onSettingChange }) => {
 
   return (
     <div className="sa-log-cog-panel">
-      <div className="sa-log-cog-panel-header">
+      <h2 className="sa-log-cog-panel-header">
         <SettingOutlined /> Настройки логгера
-      </div>
+      </h2>
 
+      <div className="sa-log-cog-panel-body">
       <div className='sa-log-cog-panel-item-columns'>
         <div>
       {/* Включить/выключить логирование */}
@@ -477,9 +503,7 @@ const SettingsPanel = ({ settings, health, onSettingChange }) => {
                 format={() => `${currentSize} / ${settings.maxSizeMB} MB`}
               />
             </div>
-
-
-
+      </div>
     </div>
   );
 };
@@ -529,7 +553,8 @@ const HeatmapCalendar = ({ data, onDateClick, selectedDate }) => {
 
   return (
     <div className="sa-loclog-heatmap-container">
-      <div className="sa-loclog-heatmap-label">Активность за 90 дней:</div>
+      <h2 className="sa-loclog-heatmap-label">Активность за 90 дней</h2>
+      <div className="sa-loclog-heatmap-body">
       <div className="sa-loclog-heatmap-grid">
         {weeks.map((week, weekIndex) => (
           <div key={weekIndex} className="sa-loclog-heatmap-week">
@@ -555,6 +580,7 @@ const HeatmapCalendar = ({ data, onDateClick, selectedDate }) => {
         <div className="sa-loclog-heatmap-day level-3" />
         <div className="sa-loclog-heatmap-day level-4" />
         <span>Больше</span>
+      </div>
       </div>
     </div>
   );
@@ -597,26 +623,25 @@ const LogItem = ({ log }) => {
   return (
     <div className={`sa-loclog-item ${expanded ? 'expanded' : ''}`}>
       {/* Заголовок */}
-      <div className="sa-loclog-item-header" onClick={() => setExpanded(!expanded)}>
-        <div className="sa-loclog-item-left">
-          <div className="sa-flex">
+      <button type="button" className="sa-loclog-item-header" aria-expanded={expanded} onClick={() => setExpanded(open => !open)}>
+        <span className="sa-loclog-item-left">
+          <span className="sa-flex">
             <span className="sa-loc-comid">{companyId}</span>
             <Tag color={config.color} className="sa-loclog-type-tag">
               {config.icon} {config.label}
             </Tag>
-          </div>
+          </span>
           <span className="sa-loclog-item-company">
             <strong>{companyName}</strong>
           </span>
-        </div>
-        <div className="sa-loclog-item-right">
-          {/* <span className="sa-loclog-item-user">{log.userName || '—'}</span> */}
+        </span>
+        <span className="sa-loclog-item-right">
           <span className="sa-loclog-item-datetime">
             <span className="sa-loclog-item-date">{date}</span>
             <span className="sa-loclog-item-time">{time}</span>
           </span>
-        </div>
-      </div>
+        </span>
+      </button>
 
       {/* Развёрнутое содержимое */}
       {expanded && (
