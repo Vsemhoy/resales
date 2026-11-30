@@ -74,6 +74,8 @@ const TorgPage = (props) => {
 
 	//   const [openResponsive, setOpenResponsive] = useState(false);
 	const [searchParams, setSearchParams] = useSearchParams();
+	const projectParam = Number(searchParams.get('project'));
+	const focusedProjectId = Number.isSafeInteger(projectParam) && projectParam > 0 ? projectParam : null;
 	const navigate = useNavigate();
 
 	const [isSmthChanged, setIsSmthChanged] = useState(false);
@@ -100,6 +102,7 @@ const TorgPage = (props) => {
 	const [baseCompanies, setBaseCompanies] = useState([]);
 	const location = useLocation();
 	const [editMode, setEditMode] = useState(false);
+	const focusedEditAttempt = useRef(null);
 	// const [companies, setCompanies] = useState([]);
 
 	const [itemId, setItemId] = useState(item_id ? parseInt(item_id) : 'new');
@@ -445,9 +448,12 @@ useEffect(() => {
 			rp = '/bids?' + rp;
 			setBackeReturnPath(rp);
 		}
+		if (focusedProjectId) {
+			setBackeReturnPath(location.state?.fromProjectList ?? '/projects');
+		}
 		let t = searchParams.get('tab');
 		if (t && ['m', 'b', 'o', 'p', 'c', 'n', 'h'].includes(t)) {
-			setSearchParams({ tab: t });
+			if (!focusedProjectId) setSearchParams({ tab: t });
 			setActiveTab(t);
 		} else {
 			//   searchParams.set('tab', "m");
@@ -647,6 +653,16 @@ useEffect(() => {
 			setSearchParams(searchParams);
 		}
 	};
+
+	const openFocusedProjectEditor = useCallback((projectId) => {
+		if (focusedEditAttempt.current === projectId) return;
+		focusedEditAttempt.current = projectId;
+		const anotherEditor = socketBusyOrglist.some(item =>
+			Number(item.org_id) === Number(itemId) && item.action === 'edit' &&
+			Number(item.user_id) !== Number(userdata?.user?.id)
+		);
+		if (!lockBySocket && !anotherEditor) setEditMode(true);
+	}, [itemId, lockBySocket, socketBusyOrglist, userdata?.user?.id]);
 
 	const handleChangeTab = (tabLit) => {
 		setActiveTab(tabLit);
@@ -2024,6 +2040,8 @@ useEffect(() => {
 
 						<TabProjectsTorg
 								active_tab={activeTab === 'p'}
+								project_id={focusedProjectId}
+								on_edit_focused_project={openFocusedProjectEditor}
 								edit_mode={editMode}
 								org_id={itemId}
 								userdata={userdata}

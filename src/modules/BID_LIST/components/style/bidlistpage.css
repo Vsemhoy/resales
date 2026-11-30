@@ -5,40 +5,40 @@
 	width: 100%;
 	overflow-x: auto;
 }
+.sa-bid-list-page {
+	--bid-filter-icon-column: minmax(64px, 100px);
+	--bid-project-column: minmax(30px, 64px);
+}
 .sa-table-box-bids {
 	display: grid;
 	grid-template-columns:
 		minmax(85px, 100px)
 		minmax(100px, 2fr)
-		minmax(40px, 100px)
-		minmax(40px, 100px)
+		repeat(2, var(--bid-filter-icon-column, minmax(40px, 100px)))
+		var(--bid-project-column,)
 		minmax(50px, 140px)
 		minmax(50px, 140px)
 		minmax(50px, 170px)
 		minmax(50px, 100px)
 		minmax(100px, 2fr)
 		minmax(100px, 2fr)
-		minmax(30px, 64px)
-		minmax(30px, 64px)
-		minmax(30px, 64px);
+		repeat(3, minmax(30px, 64px));
 }
 
 .sa-filer-opened .sa-table-box-bids {
 	grid-template-columns:
 		minmax(85px, 100px)
 		minmax(100px, 1fr)
-		minmax(40px, 100px)
-		minmax(40px, 100px)
+		repeat(2, var(--bid-filter-icon-column, minmax(40px, 100px)))
+		var(--bid-project-column,)
 		minmax(50px, 140px)
 		minmax(50px, 140px)
 		minmax(50px, 170px)
 		minmax(50px, 100px)
 		minmax(100px, 1fr)
-		minmax(30px, 64px)
-		minmax(30px, 64px)
-		minmax(30px, 64px) !important;
+		repeat(3, minmax(30px, 64px)) !important;
 }
-.sa-filer-opened .sa-table-box-bids > *:nth-child(9) {
+.sa-filer-opened:not(.sa-bid-list-page) .sa-table-box-bids > :nth-child(9) {
 	display: none;
 }
 

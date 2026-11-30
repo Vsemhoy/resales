@@ -2,15 +2,15 @@ import React from 'react';
 import { CaretDownFilled, CaretUpFilled } from '@ant-design/icons';
 import { usePageTheme } from '../../../context/PageThemeContext';
 
-export default function TableHeaderFilter({ label, children, sortKey, sortOrders, onSort }) {
+export default function TableHeaderFilter({ label, icon, children, sortKey, sortOrders, onSort }) {
 	const isClassic = usePageTheme() === 'classic';
 	const activeSort = Array.isArray(sortOrders) ? sortOrders.find(item => item?.key === sortKey) : undefined;
 	const order = Number(activeSort?.order) || 0;
 
 	return (
-		<div className={`sa-table-header-filter${children ? ' sa-table-header-filter--with-control' : ''}`}>
-			<div className="sa-table-header-filter-field">
-				<span className="sa-table-header-filter-label" aria-hidden={children ? true : undefined}>{label}</span>
+		<div className={`sa-table-header-filter${children ? ' sa-table-header-filter--with-control' : ''}${icon ? ' sa-table-header-filter--with-icon' : ''}`}>
+			<div className="sa-table-header-filter-field" title={icon ? label : undefined}>
+				<span className="sa-table-header-filter-label" aria-hidden={children ? true : undefined}>{icon ?? label}</span>
 				{children && React.cloneElement(children, {
 					size: 'small',
 					placeholder: isClassic ? undefined : ' ',

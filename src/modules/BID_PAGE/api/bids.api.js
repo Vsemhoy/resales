@@ -30,6 +30,11 @@ export const getBidSelects = (params) =>
         _token: CSRF_TOKEN
     }).then(r => r.data.selects);
 
+export const getBidListFilters = (signal) =>
+    PROD_AXIOS_INSTANCE.post(`${ROUTE_PREFIX}/sales/filterlist`, {
+        _token: CSRF_TOKEN,
+    }, {signal}).then(r => r.data.content);
+
 export const getCurrencySelects = (params) =>
     PROD_AXIOS_INSTANCE.post(`${ROUTE_PREFIX}/currency/getcurrency`, {
         data: params,
@@ -71,10 +76,10 @@ export const syncBidToWms = (bidId) =>
         _token: CSRF_TOKEN
     }).then(r => r.data);
 
-export const getProjectInfo = (bidProject) =>
+export const getProjectInfo = (bidProject, signal) =>
     PROD_AXIOS_INSTANCE.post(`${ROUTE_PREFIX}/sales/v2/offers/project/${bidProject}`, {
         _token: CSRF_TOKEN
-    }).then(r => r.data);
+    }, {signal}).then(r => r.data);
 
 export const getOrgProjects = (orgId, params = {}) =>
     PROD_AXIOS_INSTANCE.post(`${ROUTE_PREFIX}/sales/v2/orglist/${orgId}/p`, {

@@ -1,9 +1,9 @@
-import {Affix, DatePicker, Empty, Input, Select, Skeleton} from 'antd';
+import {Affix, DatePicker, Empty, Input, Select, Skeleton, Tooltip} from 'antd';
 import React, { useEffect, useState } from 'react';
 import TableHeaderFilter from '../../../components/template/TABLE/TableHeaderFilter';
 import BidListRow from './BidListRow';
 import dayjs from 'dayjs';
-import {UnorderedListOutlined, PaperClipOutlined, UserOutlined} from '@ant-design/icons';
+import {FileTextOutlined, PaperClipOutlined, ProjectOutlined, SafetyOutlined, UnorderedListOutlined, UserOutlined} from '@ant-design/icons';
 
 const BidListTable = (props) => {
 	const [sortOrders, setSortOrders] = useState([]);
@@ -228,6 +228,7 @@ const BidListTable = (props) => {
 						<div className={'sa-table-box-cell'}>
 							<TableHeaderFilter
 								label="Тип"
+								icon={<FileTextOutlined />}
 								sortKey={'type_status'}
 								sortOrders={sortOrders}
 								onSort={handleActivateSorter}
@@ -238,6 +239,7 @@ const BidListTable = (props) => {
 									variant="filled"
 									value={type}
 									options={props.filter_bid_types}
+									popupMatchSelectWidth={false}
 									onChange={(val) => setType(val)}
 									allowClear
 								/>
@@ -246,6 +248,7 @@ const BidListTable = (props) => {
 						<div className={'sa-table-box-cell'}>
 							<TableHeaderFilter
 								label="Защита"
+								icon={<SafetyOutlined />}
 								sortKey={'protection_project'}
 								sortOrders={sortOrders}
 								onSort={handleActivateSorter}
@@ -256,10 +259,20 @@ const BidListTable = (props) => {
 									variant="filled"
 									value={protectStatus}
 									options={props.filter_protection_projects}
+									popupMatchSelectWidth={false}
 									onChange={(val) => setProtectStatus(val)}
 									allowClear
 								/>
 							</TableHeaderFilter>
+						</div>
+						<div className="sa-table-box-cell">
+							<div className="sa-table-head-on">
+								<div className="sa-pa-3">
+									<Tooltip title="Проект" trigger={['hover', 'focus']}>
+										<ProjectOutlined aria-label="Проект" tabIndex={0} />
+									</Tooltip>
+								</div>
+							</div>
 						</div>
 						<div className={'sa-table-box-cell'}>
 							<TableHeaderFilter
@@ -402,7 +415,13 @@ const BidListTable = (props) => {
 			</React.Fragment>
 
 			<div className={'sa-table-box-stack'}>
-				{props.loading ? Array.from({length: 20}, (_, row) => <div className="sa-table-box-bids sa-table-box-row sa-org-skeleton-row" key={row}>{Array.from({length: 13}, (_, col) => <div className="sa-table-box-cell" key={col}><Skeleton.Input active size="small" block /></div>)}</div>) : (props.bids && props.bids.length > 0) ?
+				{props.loading ? Array.from({length: 20}, (_, row) => (
+					<div className="sa-table-box-bids sa-table-box-row sa-org-skeleton-row" key={row}>
+						{Array.from({length: 14}, (_, col) => (
+							<div className="sa-table-box-cell" key={col}><Skeleton.Input active size="small" block /></div>
+						))}
+					</div>
+				)) : (props.bids && props.bids.length > 0) ?
 					props.bids.map((bid, index) => (
 						<BidListRow
 							filter_triggered={filterTriggered}

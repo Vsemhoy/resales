@@ -17,6 +17,7 @@ import {
 } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import PositionList from './PositionList';
+import BidProjectTooltip from './BidProjectTooltip';
 import {BASE_ROUTE, CSRF_TOKEN, PRODMODE, ROUTE_PREFIX} from "../../../config/config";
 import {PROD_AXIOS_INSTANCE} from "../../../config/Api";
 import HighlightText from '../../../components/helpers/HighlightText';
@@ -203,6 +204,9 @@ const { getCurrentParamsString } = useURLParams();
 								{data.protection_project === 2 && <LogoutOutlined/>}
 							</div>
 						</Tooltip>
+					</div>
+					<div className="sa-table-box-cell">
+						{data.project_id > 0 && <BidProjectTooltip projectId={data.project_id} />}
 					</div>
 					<div className={'sa-table-box-cell'}>
 						<div>
