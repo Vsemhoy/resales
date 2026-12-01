@@ -2768,6 +2768,19 @@ html[data-page-theme="main"] .sa-table-box-header .sa-table-box-cell:has(
 	transition: top 0.16s ease, transform 0.16s ease, font-size 0.16s ease;
 }
 
+.sa-table-header-filter--with-control .sa-table-header-filter-label {
+	padding-block-end: 4px;
+	text-decoration: underline rgb(185 226 255 / 55%) 2px;
+	text-decoration-skip-ink: none;
+	text-underline-offset: 2px;
+}
+
+.sa-table-header-filter--with-control.sa-table-header-filter--with-icon .sa-table-header-filter-label > svg {
+	box-sizing: content-box;
+	padding-block-end: 2px;
+	border-block-end: 2px solid rgb(185 226 255 / 55%);
+}
+
 .sa-table-box-header .sa-table-header-filter-field > :is(.ant-input, .ant-input-affix-wrapper, .ant-select, .ant-picker) {
 	box-sizing: border-box;
 	width: 100%;
