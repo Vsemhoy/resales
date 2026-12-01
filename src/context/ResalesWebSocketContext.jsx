@@ -2,8 +2,10 @@ import {createContext, useCallback, useContext, useEffect, useRef, useState} fro
 import {PRODMODE} from "../config/config";
 import {io} from "socket.io-client";
 import {useUserData} from "./UserDataContext";
+import {useWebSocketUpdateSound} from "../hooks/websockets/useWebSocketUpdateSound";
 
 export const ResalesWebSocketContext = createContext(null);
+const AUDIBLE_UPDATE_EVENTS = new Set(['UPDATE_ORG', 'REFRESH_BID', 'REFRESH_PAGE']);
 
 export const ResalesWebSocketProvider = ({ children, url }) => {
     const { userdata } = useUserData();
@@ -12,6 +14,7 @@ export const ResalesWebSocketProvider = ({ children, url }) => {
     const socketRef = useRef(null);
     const [connected, setConnected] = useState(false);
     const [connectionStatus, setConnectionStatus] = useState('disconnected');
+    const playUpdateSound = useWebSocketUpdateSound();
 
     const eventHandlersRef = useRef(new Map());
 
@@ -31,6 +34,10 @@ export const ResalesWebSocketProvider = ({ children, url }) => {
         });
 
         socketRef.current = socket;
+
+        socket.onAny((event) => {
+            if (AUDIBLE_UPDATE_EVENTS.has(event)) playUpdateSound();
+        });
 
         socket.on('connect', () => {
             console.log('RESALES WEBSOCKET CONNECTED')
@@ -70,7 +77,7 @@ export const ResalesWebSocketProvider = ({ children, url }) => {
             setConnectionStatus('failed');
         });
 
-    }, [url]);
+    }, [url, playUpdateSound]);
 
     // Функция подписки на событие
     const subscribe = useCallback((event, handler) => {
