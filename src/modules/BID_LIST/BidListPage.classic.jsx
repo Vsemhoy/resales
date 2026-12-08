@@ -63,7 +63,7 @@ const BidListPage = (props) => {
 	const [currentPage, setCurrentPage] = useState(parseInt(searchParams.get('currentPage')) || 1);
 
 	const [bids, setBids] = useState([]);
-    const bidsRef = useRef(bids);
+    const latestBidsRequest = useRef(0);
 
 	const [myBids, setMyBids] = useState(false);
 
@@ -240,20 +240,12 @@ const BidListPage = (props) => {
     }, [highlightDataRef.current]);
 
     const refreshPage = () => {
-        console.log('REFRESH_PAGE');
         fetchBids().then();
-    };
-
-    const refreshBidOnPage = ({ bid_id }) => {
-        console.log('REFRESH_BID');
-        if (bid_id && bidsRef.current.find(bid => +bid.id === +bid_id)) {
-            fetchBids().then();
-        }
     };
 
     useWebSocketSubscription('ACTIVE_HIGHLIGHTS_LIST_BIDS', setHighlightBids);
     useWebSocketSubscription('REFRESH_PAGE', refreshPage);
-    useWebSocketSubscription('REFRESH_BID', refreshBidOnPage);
+    useWebSocketSubscription('REFRESH_BID', refreshPage);
 
 	useEffect(() => {
 		fetchInfo().then();
@@ -269,9 +261,6 @@ const BidListPage = (props) => {
 		handleSearchParamsChange('currentPage', currentPage);
 		handleSearchParamsChange('onPage', onPage);
 	}, []);
-    useEffect(() => {
-        bidsRef.current = bids;
-    }, [bids]);
     useEffect(() => {
         filterBoxRef.current = filterBox;
     }, [filterBox]);
@@ -402,6 +391,7 @@ const BidListPage = (props) => {
 		}*/
 	};
 	const fetchBids = async () => {
+		const requestId = ++latestBidsRequest.current;
 		//if (PRODMODE) { // test
             const currentFilterBox = filterBoxRef.current;
 
@@ -460,6 +450,8 @@ const BidListPage = (props) => {
 					_token: CSRF_TOKEN,
 				});
 
+				if (requestId !== latestBidsRequest.current) return;
+
 				if (response.data.status === 500) {
 					setIsAlertVisible(true);
 					setAlertMessage(`Произошла ошибка! ${path}`);
@@ -477,6 +469,8 @@ const BidListPage = (props) => {
 					handleSearchParamsChange('currentPage', 1);
 				}
 			} catch (e) {
+				if (requestId !== latestBidsRequest.current) return;
+
 				console.log(e);
 				setIsAlertVisible(true);
 				setAlertMessage(`Произошла ошибка! ${path}`);
