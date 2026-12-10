@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState, useRef } from 'react';
 import ChatBtn from '../../../modules/CHAT/components/ChatBtn';
-import { canManageSalesSettings } from '../../../config/salesAccess';
+import useOrganizationViewProgressItem from './OrganizationViewProgress';
+import { canAccessSalesAdministration } from '../../../config/salesAccess';
 import dayjs from 'dayjs';
 
 import { Chat, ChatSocketProvider } from 'corp-chat-library-antd-react-socket';
@@ -331,7 +332,9 @@ const TopMenu = (props) => {
 		};
 	}, [userdata?.user?.active_company, userdata?.user?.id]);
 
+	const progressItem = useOrganizationViewProgressItem(userdata?.user);
 	const userMenuItems = [
+		...(progressItem ? [progressItem] : []),
   { key: 'page-theme', label: <span>Тема страницы <Select size="small" aria-label="Тема страницы" value={props.pageTheme || 'classic'} options={[{value:'classic',label:'Классическая'},{value:'main',label:'Общая'}]} onChange={props.onPageThemeChange} onClick={(event) => event.stopPropagation()} /></span> },
 		{
 			key: 'status',
@@ -451,7 +454,7 @@ const TopMenu = (props) => {
                     <NavLink to="/regtown">
 						<div className={'sa-topmenu-button'}>Города и регионы</div>
 					</NavLink>
-					{canManageSalesSettings(props.userdata) && (
+					{canAccessSalesAdministration(props.userdata) && (
 						<NavLink to="/administration">
 							<div className="sa-topmenu-button">Администрирование</div>
 						</NavLink>

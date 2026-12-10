@@ -35,6 +35,7 @@ import { PROD_AXIOS_INSTANCE } from './config/Api';
 import { MS_USER } from './mock/MAINSTATE';
 import { ExclamationTriangleIcon } from '@heroicons/react/24/solid';
 import { Dropdown } from 'antd';
+import OrganizationViewGate from './modules/ORG_LIST/OrganizationViewGate';
 import TorgPage from './modules/TORG_PAGE/TorgPage';
 import Regtown from './modules/REGTOWN/Regtown';
 import AdministrationPage from './modules/ADMINISTRATION/AdministrationPage';
@@ -240,23 +241,23 @@ export const App = () => {
 
                                     <Route
                                         path={'/orgs/:item_id'}
-                                        element={<TorgPage userdata={userdata} />}
+                                        element={<OrganizationViewGate user={userdata?.user}><TorgPage userdata={userdata} /></OrganizationViewGate>}
                                     />
-                                    <Route path="/orgs/:item_id" element={<TorgPage userdata={userdata} />} />
+                                    <Route path="/orgs/:item_id" element={<OrganizationViewGate user={userdata?.user}><TorgPage userdata={userdata} /></OrganizationViewGate>} />
 
 
                                     <Route
                                         path={'/torgs/:item_id'}
-                                        element={<OrgPage userdata={userdata} />}
+                                        element={<OrganizationViewGate user={userdata?.user}><OrgPage userdata={userdata} /></OrganizationViewGate>}
                                     />
 
 
                                     {/* NEW VERSION TEST MAX */}
                                     <Route
                                         path={'/torgs/:item_id'}
-                                        element={<TorgPage userdata={userdata} />}
+                                        element={<OrganizationViewGate user={userdata?.user}><TorgPage userdata={userdata} /></OrganizationViewGate>}
                                     />
-                                    <Route path="/torgs/:item_id" element={<TorgPage userdata={userdata} />} />
+                                    <Route path="/torgs/:item_id" element={<OrganizationViewGate user={userdata?.user}><TorgPage userdata={userdata} /></OrganizationViewGate>} />
                                     {/* NEW VERSION TEST MAX */}
 
                                     <Route

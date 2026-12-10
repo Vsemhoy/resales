@@ -24,6 +24,7 @@ import OrgModalContactinfoSection from './Tabs/MainTabSections/OrgModalContactin
 import OrgModalPayersSection from './Tabs/MainTabSections/OrgModalPayersSection';
 import OrgModalSupplyContractSection from './Tabs/MainTabSections/OrgModalSupplyContractSection';
 import OrgModalContactsSection from './Tabs/MainTabSections/OrgModalContactsSection';
+import OrganizationViewGate from '../../OrganizationViewGate';
 import OrgListMainTab from './Tabs/OrgListModalMainTab';
 import OrgListModalBillsTab from './Tabs/OrgListModalBillsTab';
 import OrgListModalOffersTab from './Tabs/OrgListModalOffersTab';
@@ -574,4 +575,11 @@ const OrgListPreviewModal = (props) => {
 	);
 };
 
-export default OrgListPreviewModal;
+export default function TrackedOrgPreview(props) {
+    if (!props.is_open || !props.data?.id) return null;
+    return (
+        <OrganizationViewGate key={props.data.id} orgId={props.data.id} user={props.user} onClose={props.on_close}>
+            <OrgListPreviewModal {...props} />
+        </OrganizationViewGate>
+    );
+}

@@ -117,7 +117,6 @@
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: var(--ui-bar-gap, 8px);
-    color: var(--sk-active-button, #324760);
     font: var(--ui-heading-weight, 600) var(--ui-heading-size, 12px)/1 var(--ui-font, "Segoe UI", Arial, sans-serif);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -131,17 +130,13 @@
 }
 
 .sa-administration-progress-track::before {
-    --views-red-to-yellow: clamp(0%, calc(var(--views-fill) * 2), 100%);
-    --views-yellow-to-green: clamp(0%, calc(var(--views-fill) * 2 - 100%), 100%);
-    --views-low-color: color-mix(in oklab, #c74444, #d7ad24 var(--views-red-to-yellow));
-
     content: '';
     display: block;
     width: var(--views-fill);
     height: 100%;
     border-radius: inherit;
     background: currentColor;
-    background: color-mix(in oklab, var(--views-low-color), #28864e var(--views-yellow-to-green));
+    background: var(--views-color);
 }
 
 html[data-page-theme="main"] .app:has(.sa-administration) {
