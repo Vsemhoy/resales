@@ -29,7 +29,7 @@ import {
 	SwapOutlined,
 	TableOutlined,
 	TeamOutlined,
-	ToolOutlined,
+	FilePdfOutlined,
 	UserOutlined,
 	UserSwitchOutlined,
 	WechatWorkOutlined
@@ -501,7 +501,7 @@ const TopMenu = (props) => {
  {key:'/manager-substitutions',icon:<SwapOutlined />,label:<NavLink to="/manager-substitutions">Замещения</NavLink>},
  {key:'/regtown',icon:<EnvironmentOutlined />,label:<NavLink to="/regtown">Города и регионы</NavLink>},
  ...(canAccessSalesAdministration(props.userdata) ? [{key:'/administration',icon:<ShieldCheckIcon width={14} />,label:<NavLink to="/administration">Администрирование</NavLink>}] : []),
- {key:'engineers',icon:<ToolOutlined />,label:'Инженеры',children:[{key:'/engine/specs',label:<NavLink to="/engine/specs">Спецификации</NavLink>},{key:'/engine/pdflist',label:<NavLink to="/engine/pdflist">PDF</NavLink>}]},
+ {key:'/engine/pdflist',icon:<FilePdfOutlined />,label:<NavLink to="/engine/pdflist">PDF</NavLink>},
  ...(topRole===3 ? [{key:'/files_buh',icon:<FileTextOutlined />,label:<NavLink to="/files_buh">Выгрузка счетов</NavLink>}] : []),
  ]} />
 

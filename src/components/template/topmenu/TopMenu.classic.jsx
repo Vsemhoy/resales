@@ -12,7 +12,6 @@ import {BASE_ROUTE, BFF_PORT, CSRF_TOKEN, HTTP_HOST, PRODMODE, ROUTE_PREFIX} fro
 import {
 	CalendarOutlined,
 	CloseCircleOutlined,
-	DownOutlined,
 	HomeFilled,
 	LoginOutlined,
 	MediumOutlined,
@@ -460,19 +459,9 @@ const TopMenu = (props) => {
 						</NavLink>
 					)}
 
-					<Dropdown
-						menu={{
-							items: [
-								{ key: 'specs',   label: <NavLink to="/engine/specs">Спецификации</NavLink> },
-								{ key: 'pdflist', label: <NavLink to="/engine/pdflist">PDF</NavLink> },
-							],
-						}}
-						trigger={['hover']}
-					>
-						<div className={'sa-topmenu-button'}>
-							Инженеры <DownOutlined style={{ fontSize: 10, marginLeft: 4 }} />
-						</div>
-					</Dropdown>
+					<NavLink to="/engine/pdflist">
+						<div className={'sa-topmenu-button'}>PDF</div>
+					</NavLink>
 
 					{topRole === 3 && (
 						<NavLink to="/files_buh">
