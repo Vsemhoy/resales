@@ -1,0 +1,7 @@
+.sa-org-view-percent {
+    --views-green-to-yellow: clamp(0%, calc(var(--views-fill) * 2), 100%);
+    --views-yellow-to-red: clamp(0%, calc(var(--views-fill) * 2 - 100%), 100%);
+    --views-low-color: color-mix(in oklab, #28864e, #d7ad24 var(--views-green-to-yellow));
+    --views-color: color-mix(in oklab, var(--views-low-color), #c74444 var(--views-yellow-to-red));
+    color: color-mix(in oklab, var(--views-color), black 25%);
+}

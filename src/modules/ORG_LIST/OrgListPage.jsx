@@ -997,6 +997,7 @@ const get_orglist_async = async (overridePage = null, overrideOnPage = null) => 
 				</Spin>
 			</Modal>
 			<OrgListPreviewModal
+				user={userdata?.user}
 				busy_orgs={socketBusyOrglist}
 				is_open={isPreviewOpen}
 				current_tab={currentTab}

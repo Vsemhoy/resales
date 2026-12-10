@@ -3,7 +3,8 @@ import { usePageTheme } from '../../../context/PageThemeContext';
 import React, { useCallback, useEffect, useState, useRef } from 'react';
 import CurrencyMonitorBar from '../CURRENCYMONITOR/CurrencyMonitorBar';
 import ChatBtn from '../../../modules/CHAT/components/ChatBtn';
-import { canManageSalesSettings } from '../../../config/salesAccess';
+import useOrganizationViewProgressItem from './OrganizationViewProgress';
+import { canAccessSalesAdministration } from '../../../config/salesAccess';
 import dayjs from 'dayjs';
 
 import { Chat, ChatSocketProvider } from 'corp-chat-library-antd-react-socket';
@@ -349,7 +350,9 @@ const TopMenu = (props) => {
 			message.error('Не удалось изменить роль');
 		}
 	};
+	const progressItem = useOrganizationViewProgressItem(userdata?.user);
 	const userMenuItems = [
+		...(progressItem ? [progressItem] : []),
 		{
 			key: 'help',
 			label: <NavLink to="/help"><div>Инструкция на модуль</div></NavLink>,
@@ -497,7 +500,7 @@ const TopMenu = (props) => {
  ...(topRole===2 ? [{key:'/curator',icon:<UserSwitchOutlined />,label:<NavLink to="/curator">Кураторство</NavLink>}] : []),
  {key:'/manager-substitutions',icon:<SwapOutlined />,label:<NavLink to="/manager-substitutions">Замещения</NavLink>},
  {key:'/regtown',icon:<EnvironmentOutlined />,label:<NavLink to="/regtown">Города и регионы</NavLink>},
- ...(canManageSalesSettings(props.userdata) ? [{key:'/administration',icon:<ShieldCheckIcon width={14} />,label:<NavLink to="/administration">Администрирование</NavLink>}] : []),
+ ...(canAccessSalesAdministration(props.userdata) ? [{key:'/administration',icon:<ShieldCheckIcon width={14} />,label:<NavLink to="/administration">Администрирование</NavLink>}] : []),
  {key:'engineers',icon:<ToolOutlined />,label:'Инженеры',children:[{key:'/engine/specs',label:<NavLink to="/engine/specs">Спецификации</NavLink>},{key:'/engine/pdflist',label:<NavLink to="/engine/pdflist">PDF</NavLink>}]},
  ...(topRole===3 ? [{key:'/files_buh',icon:<FileTextOutlined />,label:<NavLink to="/files_buh">Выгрузка счетов</NavLink>}] : []),
  ]} />

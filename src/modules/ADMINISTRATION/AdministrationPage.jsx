@@ -5,12 +5,13 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import TableHeaderFilter from '../../components/template/TABLE/TableHeaderFilter';
 import { PROD_AXIOS_INSTANCE } from '../../config/Api';
 import { ROUTE_PREFIX } from '../../config/config';
-import { canManageSalesSettings } from '../../config/salesAccess';
+import { canAccessSalesAdministration } from '../../config/salesAccess';
 import { usePageTheme } from '../../context/PageThemeContext';
 import AdministrationDatePicker, { getMoscowToday } from './AdministrationDatePicker';
 import AdministrationLevels from './AdministrationLevels';
 import OrganizationViewsHistory from './OrganizationViewsHistory';
 import './administration.css';
+import '../../assets/organization-view-progress.css';
 
 const endpoint = `${ROUTE_PREFIX}/sales-administration/users`;
 const levels = [
@@ -24,7 +25,7 @@ const placeholderRows = Array.from({ length: 10 }, (_, id) => ({ id }));
 const normalizeName = (value) => value.normalize('NFC').toLowerCase().replaceAll('ё', 'е');
 
 export default function AdministrationPage({ userdata }) {
-    if (!canManageSalesSettings(userdata)) {
+    if (!canAccessSalesAdministration(userdata)) {
         return <Result status="403" title="Нет доступа к администрированию" />;
     }
 
@@ -133,7 +134,7 @@ function AdministrationUsers({ userId, companyId }) {
                         {ratio === null ? (
                             <span tabIndex={0}>{views} · {target == null ? 'норма не задана' : 'норма 0'}</span>
                         ) : (
-                            <span tabIndex={0} className="sa-administration-progress"
+                            <span tabIndex={0} className="sa-administration-progress sa-org-view-percent"
                                 style={{ '--views-fill': `${Math.min(ratio, 1) * 100}%` }}>
                                 <span>{viewsPercent.format(ratio)}</span>
                                 <span className="sa-administration-progress-track" aria-hidden="true" />
