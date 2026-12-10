@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState, useRef } from 'react';
 import ChatBtn from '../../../modules/CHAT/components/ChatBtn';
+import { canManageSalesSettings } from '../../../config/salesAccess';
 import dayjs from 'dayjs';
 
 import { Chat, ChatSocketProvider } from 'corp-chat-library-antd-react-socket';
@@ -450,6 +451,11 @@ const TopMenu = (props) => {
                     <NavLink to="/regtown">
 						<div className={'sa-topmenu-button'}>Города и регионы</div>
 					</NavLink>
+					{canManageSalesSettings(props.userdata) && (
+						<NavLink to="/administration">
+							<div className="sa-topmenu-button">Администрирование</div>
+						</NavLink>
+					)}
 
 					<Dropdown
 						menu={{

@@ -274,6 +274,7 @@ const OrgListMainTab = (props) => {
 	const get_org_data_action = async (id) => {
 		try {
 			let response = await PROD_AXIOS_INSTANCE.post(`${ROUTE_PREFIX}/sales/v2/orglist/` + id + '/m', {
+				track_view: props.environment === 'modal',
 				data: {},
 				_token: CSRF_TOKEN,
 			});

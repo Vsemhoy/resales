@@ -88,6 +88,7 @@ const OrgListModalProjectsTab = (props) => {
 	const get_org_data_action = async (id, cpage, onpage) => {
 		try {
 			let response = await PROD_AXIOS_INSTANCE.post(`${ROUTE_PREFIX}/sales/v2/orglist/` + id + '/p', {
+				track_view: props.environment === 'modal',
 				data: {
 					page: cpage,
 					limit: onpage,

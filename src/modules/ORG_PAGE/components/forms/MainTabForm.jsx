@@ -76,8 +76,9 @@ const MainTabForm = ({
       let data;
       
       if (PRODMODE) {
-        const response = await PROD_AXIOS_INSTANCE.get(
-          `${ROUTE_PREFIX}/sales/v2/orglist/${orgId}`
+        const response = await PROD_AXIOS_INSTANCE.post(
+          `${ROUTE_PREFIX}/sales/v2/orglist/${orgId}/m`,
+          { track_view: true }
         );
         data = response.data?.content;
       } else {

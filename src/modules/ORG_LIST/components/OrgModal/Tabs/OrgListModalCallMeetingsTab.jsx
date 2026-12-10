@@ -104,6 +104,7 @@ const OrgListModalCallMeetingsTab = (props) => {
 	const get_org_data_action = async (id) => {
 		try {
 			let response = await PROD_AXIOS_INSTANCE.post(`${ROUTE_PREFIX}/sales/v2/orglist/` + id + '/c', {
+				track_view: props.environment === 'modal',
 				data: {
 					page: currentPage,
 					limit: onPage,
