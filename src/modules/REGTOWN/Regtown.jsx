@@ -15,6 +15,7 @@ import {REGIONS, TOWNS} from "./mock/mock";
 import {PROD_AXIOS_INSTANCE} from "../../config/Api";
 import CustomInput from "./components/CustomInput";
 import {PRICE as region} from "../PRICE/mock/mock";
+import { canManageSalesSettings } from '../../config/salesAccess';
 
 const Regtown = (props) => {
 
@@ -485,7 +486,7 @@ const Regtown = (props) => {
     };
 
     const idDisabled = () => {
-        return !(userData?.user?.super === 1 || userData?.acls?.includes(150));
+        return !canManageSalesSettings(userData);
     };
 
     return (

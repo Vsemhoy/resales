@@ -1,0 +1,327 @@
+.sa-administration {
+    padding: 12px;
+}
+
+.sa-administration-pagebar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.sa-administration-pagebar .ant-typography {
+    margin: 0;
+}
+
+.sa-administration-pagebar > .sa-administration-date-picker {
+    margin-inline-start: auto;
+}
+
+.sa-administration-date-picker .ant-picker {
+    width: 128px;
+}
+
+.sa-administration-date-picker .ant-btn {
+    --sa-antd-button-primary-color-border: #606060;
+    --sa-antd-button-variant-outlined: var(--ui-surface, #fff);
+    --sa-antd-button-variant-outlined-hover: #f3f3f3;
+    --sa-antd-button-variant-outlined-active: #e8e8e8;
+}
+
+.sa-administration-date-picker .ant-btn:disabled {
+    --sa-antd-button-primary-color-border: #a6a6a6;
+    --sa-antd-button-variant-outlined: #f5f5f5;
+    --sa-antd-button-variant-outlined-hover: var(--sa-antd-button-variant-outlined);
+    --sa-antd-button-variant-outlined-active: var(--sa-antd-button-variant-outlined);
+}
+
+.sa-administration-date-picker .ant-btn:focus-visible {
+    outline: 2px solid #737373;
+    outline-offset: 2px;
+}
+
+.sa-administration-content {
+    display: flex;
+}
+
+.sa-administration-table {
+    flex: 1;
+    min-width: 0;
+}
+
+.sa-administration-user-row {
+    cursor: pointer;
+}
+
+.sa-administration-history-date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.sa-administration-history-table .ant-table-cell {
+    overflow-wrap: anywhere;
+}
+
+.sa-administration-search-filters {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sa-administration-search-filters strong {
+    margin-inline-end: 4px;
+}
+
+.sa-administration-levels {
+    box-sizing: border-box;
+    flex: 0 0 min(300px, 42%);
+    border: 1px solid var(--ui-border, #d9d9d9);
+    background: var(--ui-surface, #fff);
+    overflow-y: auto;
+}
+
+.sa-administration-levels .sa-org-sidebar-heading {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 8px;
+    text-align: center;
+    font-size: var(--ui-heading-size, 14px);
+}
+
+.sa-administration-levels-body {
+    padding: 12px 16px;
+}
+
+.sa-administration-levels-body p {
+    margin: 0 0 12px;
+}
+
+.sa-administration-levels-body .ant-form-item {
+    margin-bottom: 10px;
+}
+
+.sa-administration-levels-body .ant-input-number {
+    width: 100%;
+}
+
+.sa-administration-levels-body :is(.ant-alert, [role="status"]) {
+    margin-top: 8px;
+}
+
+.sa-administration-progress {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--ui-bar-gap, 8px);
+    color: var(--sk-active-button, #324760);
+    font: var(--ui-heading-weight, 600) var(--ui-heading-size, 12px)/1 var(--ui-font, "Segoe UI", Arial, sans-serif);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.sa-administration-progress-track {
+    height: 5px;
+    overflow: hidden;
+    border-radius: var(--ui-pagination-radius, 4px);
+    background: var(--ui-divider, #dbe3ec);
+}
+
+.sa-administration-progress-track::before {
+    --views-red-to-yellow: clamp(0%, calc(var(--views-fill) * 2), 100%);
+    --views-yellow-to-green: clamp(0%, calc(var(--views-fill) * 2 - 100%), 100%);
+    --views-low-color: color-mix(in oklab, #c74444, #d7ad24 var(--views-red-to-yellow));
+
+    content: '';
+    display: block;
+    width: var(--views-fill);
+    height: 100%;
+    border-radius: inherit;
+    background: currentColor;
+    background: color-mix(in oklab, var(--views-low-color), #28864e var(--views-yellow-to-green));
+}
+
+html[data-page-theme="main"] .app:has(.sa-administration) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+html[data-page-theme="main"] .app:has(.sa-administration) > div:nth-child(2),
+html[data-page-theme="main"] .sa-administration {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+html[data-page-theme="main"] .sa-administration {
+    padding: 0;
+}
+
+html[data-page-theme="main"] .sa-administration .ui-pagebar {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+html[data-page-theme="main"] .sa-administration-pagebar > .ant-btn {
+    width: 190px;
+    max-width: 100%;
+    height: 30px;
+    border-radius: 3px;
+    font-size: var(--ui-heading-size);
+    font-weight: var(--ui-heading-weight);
+}
+
+html[data-page-theme="main"] .sa-administration-content {
+    flex: 1;
+    min-height: 0;
+    padding: 0 var(--ui-bar-gutter) var(--ui-bar-gutter);
+}
+
+html[data-page-theme="main"] .sa-administration-levels:not([hidden]) {
+    border-inline-end: 0;
+}
+
+html[data-page-theme="main"] .sa-administration-levels .ant-form-item-label > label {
+    color: var(--ui-heading-bg);
+    font-size: var(--ui-heading-size);
+}
+
+html[data-page-theme="main"] .sa-administration-levels .ant-form-item-label {
+    padding-bottom: 2px;
+}
+
+html[data-page-theme="main"] .sa-administration-levels .ant-input-number {
+    border-color: var(--ui-border);
+    border-radius: 3px;
+}
+
+@media (max-width: 650px) {
+    html[data-page-theme="main"] .sa-administration .ui-pagebar--date {
+        grid-template-columns: auto minmax(0, 1fr);
+        padding-block: var(--ui-bar-gutter);
+    }
+
+    html[data-page-theme="main"] .sa-administration .ui-pagebar--date > .sa-administration-date-picker {
+        grid-column: 1 / -1;
+    }
+
+    html[data-page-theme="main"] .sa-administration-pagebar > .ant-btn {
+        width: auto;
+    }
+
+    html[data-page-theme="main"] .sa-administration-pagebar h1.ant-typography {
+        font-size: 16px;
+    }
+}
+
+html[data-page-theme="main"] .sa-administration-date-picker .ant-picker {
+    border-color: var(--ui-border);
+}
+
+html[data-page-theme="main"] .sa-administration-table {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    border: 1px solid var(--ui-border);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+}
+
+html[data-page-theme="main"] .sa-administration-table :is(.ant-spin-nested-loading, .ant-spin-container, .ant-table, .ant-table-container) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+html[data-page-theme="main"] :is(.sa-administration-table, .sa-administration-history-table) :is(.ant-table, .ant-table-container, .ant-table-header) {
+    border-radius: 0;
+}
+
+html[data-page-theme="main"] .sa-administration-history-table .ant-table-container {
+    border: 1px solid var(--ui-border);
+}
+
+html[data-page-theme="main"] .sa-administration-history-table .ant-table-pagination {
+    border-block-start: 0;
+}
+
+html[data-page-theme="main"] .sa-administration-table .ant-table-header {
+    flex-shrink: 0;
+}
+
+html[data-page-theme="main"] .sa-administration-table .ant-table-body {
+    min-height: 0;
+    overscroll-behavior: contain;
+}
+
+html[data-page-theme="main"] :is(.sa-administration-table, .sa-administration-history-table) .ant-table-thead > tr > th {
+    padding: var(--ui-cell-padding);
+    background: var(--ui-heading-bg);
+    color: var(--ui-heading-text) !important;
+    text-align: center;
+    border-radius: 0 !important;
+}
+
+html[data-page-theme="main"] :is(.sa-administration-table, .sa-administration-history-table) .ant-table-thead > tr > th::before {
+    display: none;
+}
+
+html[data-page-theme="main"] :is(.sa-administration-table, .sa-administration-history-table):has(.ant-table-placeholder) .ant-table-thead .ant-table-cell-scrollbar {
+    width: 0;
+    padding: 0;
+    border: 0;
+}
+
+html[data-page-theme="main"] .sa-administration-table .sa-table-filter-cell {
+    --table-filter-active-bg: color-mix(in srgb, var(--ui-heading-bg), black 18%);
+    --table-filter-label-color: var(--ui-heading-text);
+    --table-filter-value-color: var(--ui-heading-text);
+    --table-filter-icon-color: var(--ui-heading-text);
+}
+
+html[data-page-theme="main"] .sa-administration-table .sa-table-header-filter {
+    height: calc(var(--ui-heading-height) - 5px);
+}
+
+html[data-page-theme="main"] .ant-table-wrapper:is(.sa-administration-table, .sa-administration-history-table) .ant-table-tbody > tr.ant-table-row > .ant-table-cell {
+    height: var(--ui-row-height);
+    padding: var(--ui-cell-padding);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    font-weight: 400;
+    line-height: 1.25;
+    vertical-align: middle;
+    border-block-end: 1px solid var(--ui-divider);
+    border-inline-end: 1px solid var(--ui-divider);
+}
+
+html[data-page-theme="main"] .ant-table-wrapper:is(.sa-administration-table, .sa-administration-history-table) .ant-table-tbody > tr:nth-child(even of .ant-table-row) > .ant-table-cell {
+    background: var(--ui-alt-row);
+}
+
+html[data-page-theme="main"] .ant-table-wrapper:is(.sa-administration-table, .sa-administration-history-table) .ant-table-tbody > tr.ant-table-row:hover > .ant-table-cell {
+    background: var(--ui-hover-row);
+}
+
+html[data-page-theme="main"] .sa-administration-table .ant-select {
+    vertical-align: middle;
+}
+
+html[data-page-theme="main"] .sa-administration-table .ant-skeleton {
+    display: flex;
+    align-items: center;
+}
+
+html[data-page-theme="main"] .sa-administration-table .ant-skeleton-input {
+    min-width: 0;
+    height: 14px;
+    border-radius: 3px;
+}

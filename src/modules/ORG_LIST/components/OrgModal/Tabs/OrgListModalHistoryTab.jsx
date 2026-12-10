@@ -112,6 +112,7 @@ const OrgListModalHistoryTab = (props) => {
 			reset ? setLoading(true) : setLoadingMore(true);
 
 			let response = await PROD_AXIOS_INSTANCE.post(`${ROUTE_PREFIX}/sales/v2/orglist/` + id + '/h', {
+				track_view: props.environment === 'modal',
 				data: { page, limit },
 				_token: CSRF_TOKEN,
 			});

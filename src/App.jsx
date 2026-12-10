@@ -37,6 +37,7 @@ import { ExclamationTriangleIcon } from '@heroicons/react/24/solid';
 import { Dropdown } from 'antd';
 import TorgPage from './modules/TORG_PAGE/TorgPage';
 import Regtown from './modules/REGTOWN/Regtown';
+import AdministrationPage from './modules/ADMINISTRATION/AdministrationPage';
 import FilesBuhPage from "./modules/FILES_BUH/FilesBuhPage";
 
 import {ResalesWebSocketProvider} from "./context/ResalesWebSocketContext";
@@ -79,6 +80,7 @@ const PAGE_TITLE_RULES = [
 	{ path: /^\/price$/, title: '💰 Прайс' },
 	{ path: /^\/curator(?:_new)?$/, title: '🛡️ Кураторство' },
 	{ path: /^\/regtown$/, title: '🗺️ Города и регионы' },
+	{ path: /^\/administration$/, title: 'Администрирование' },
 	{ path: /^\/engineer$/, title: '🛠️ Инженеры' },
 	{ path: /^\/pdflist$/, title: '🛠️ PDF шаблоны' },
 	{ path: /^\/files_buh$/, title: '📤 Выгрузка счетов' },
@@ -309,6 +311,7 @@ export const App = () => {
 
                                     <Route path={'/regtown'} element={<Regtown userdata={userdata} />} />
                                     <Route path="/regtown" element={<Regtown userdata={userdata} />} />
+                                    <Route path="/administration" element={<AdministrationPage userdata={userdata} />} />
 
                                     <Route
                                         path={'/engine/specs'}

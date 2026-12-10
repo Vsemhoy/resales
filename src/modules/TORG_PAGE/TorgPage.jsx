@@ -733,6 +733,7 @@ useEffect(() => {
 		setLoading(true);
 		try {
 			let response = await PROD_AXIOS_INSTANCE.post(`${ROUTE_PREFIX}/sales/v2/orglist/` + id + '/m', {
+				track_view: true,
 				data: {},
 				_token: CSRF_TOKEN,
 			});
