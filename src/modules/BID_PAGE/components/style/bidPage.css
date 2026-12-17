@@ -638,19 +638,43 @@
 }
 
 .dataParser__container {
+	--parser-height: min(714px, 100dvh - 150px);
+	height: var(--parser-height);
 	width: 100%;
 	display: flex;
-	flex-direction: row;
-	flex-wrap: nowrap;
-	justify-content: center;
-	align-items: flex-start;
+	gap: 6px;
+}
+.dataParser__container > div {
+	flex: 1;
+	min-width: 0;
 }
 .dataParser__container__text {
-	width: 50%;
+	display: flex;
+	--parser-line-height: 22px;
+}
+.dataParser__numbers {
+	flex: none;
+	min-width: 3em;
+	padding: 5px 9px;
+	overflow: hidden;
+	white-space: pre;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	line-height: var(--parser-line-height);
+	background: var(--ui-alt-row, #f5f8fa);
+	color: #526b85;
+	user-select: none;
+}
+.dataParser__container__text textarea.ant-input {
+	height: 100%;
+	min-width: 0;
+	padding-block: 4px;
+	line-height: var(--parser-line-height);
+	white-space: pre;
+	resize: none;
 }
 .dataParser__container__table {
-	padding: 5px;
-	width: 50%;
+	overflow: auto;
 }
 .data-parser-modal .ant-modal-content {
 	padding: 10px 12px;
