@@ -12,6 +12,7 @@ import { ANTD_PAGINATION_LOCALE } from '../../../config/Localization';
 import dayjs from 'dayjs';
 import HighlightText from '../../../components/helpers/HighlightText';
 import HighlightTextBreaker from '../../../components/helpers/HighlightTextBreaker.jsx';
+import TableHeaderFilter from '../../../components/template/TABLE/TableHeaderFilter';
 import BugModalRow from './components/BugModalRow.jsx';
 import { 
   CaretLeftOutlined, CaretRightOutlined, DownloadOutlined,
@@ -23,6 +24,27 @@ const { TabPane } = Tabs;
 const { TextArea } = Input;
 
 
+
+function BugFilter({ label, children }) {
+  return (
+    <div className="sa-table-filter-cell">
+      <TableHeaderFilter label={label}>{children}</TableHeaderFilter>
+    </div>
+  );
+}
+
+function DateRangeFilter({ value, onChange, ...props }) {
+  return (
+    <DatePicker.RangePicker
+      {...props}
+      placeholder={[' ', ' ']}
+      format="DD.MM.YYYY"
+      value={value}
+      onChange={(dates) => onChange(dates ?? [null, null])}
+      allowClear
+    />
+  );
+}
 
 function BugModal(props) {
 
@@ -379,37 +401,24 @@ useEffect(() => {
 		<div className="sa-bug-modal">
 			<Modal
         keyboard={false}
-        modalRender={(modal) => (
-          React.cloneElement(modal, {
-            style: { 
-              ...modal.props.style, 
-              padding: 0 ,
-              height: 'calc(100vh - 100px)',
-              maxWidth: '1600px',
-              marginLeft: 'auto',
-              marginRight: 'auto'
-            }
-          })
-        )}
 				title=""
 				open={visible}
 				onCancel={() => props.onClose()} // call the parent's close function when user clicks Cancel button
 				footer={null} // hide default modal footer buttons (Ok and Cancel)
-				width={'100%'}
+				width='min(1600px, calc(100vw - 32px))'
 				className="sa-bug-modal-oda"
 				centered
 			>
 				<Tabs
 					defaultActiveKey="1"
-					style={{ height: 'Calc(100vh - 300px)' }}
 					className={'sa-bug-modal-tabs'}
 				>
 					{/* List of bug reports */}
-					<TabPane tab={(<span style={{paddingLeft: '12px'}}>Список багов и обращений</span>)} key="1">
+					<TabPane tab="Список багов и обращений" key="1">
 						{/* Search input for username column */}
 						<div className="sa-bug-page-container-body">
-              <div className={'sa-flex-space sa-pa-9'}>
-                <div style={{gridGap: '6px', display: 'flex'}}>
+              <div className="sa-bug-toolbar">
+                <div>
                   <Pagination
 										defaultPageSize={onPage}
 										defaultCurrent={1}
@@ -420,20 +429,9 @@ useEffect(() => {
 										locale={ANTD_PAGINATION_LOCALE}
 										size={'small' }
 									/>
-                  <Tag
-                  size={'small'}
-									style={{
-                    height: '27px',
-										lineHeight: '22px',
-										textAlign: 'center',
-										fontSize: '14px',
-									}}
-									color="geekblue"
-								>
-									Всего найдено: {total ? total : '0'}
-								</Tag>
+                  <span className="sa-bug-total">Всего найдено: {total ?? 0}</span>
                 </div>
-                <div style={{gridGap: '6px', display: 'flex',}}>
+                <div>
 
                 <Button
                 icon={<ReloadOutlined />}
@@ -513,98 +511,43 @@ useEffect(() => {
                   >Мои заявки</Button>
                 </div>
               </div>
-              <div className={'sa-bug-table-head'}>
-                <div className={`${isAdmin ? 'sa-bug-table-row-ext' : 'sa-bug-table-row'}`}>
-                  <div className={'sa-bug-table-cell'}>
-                    <div>
-                        <Input placeholder='id' 
-                        value={filterId}
-                        allowClear
-                        onChange={(e)=>{setFilterId(e ? e.target.value : null)}}
-
-                        />
-                    </div>
+              <div className="sa-bug-table-body-wrap" ref={scrollRef}>
+                <div className="sa-bug-table-head">
+                  <div className={isAdmin ? 'sa-bug-table-row-ext' : 'sa-bug-table-row'}>
+                    <BugFilter label="№">
+                      <Input value={filterId ?? ''} allowClear onChange={e => setFilterId(e.target.value)} />
+                    </BugFilter>
+                    <BugFilter label="Дата создания">
+                      <DateRangeFilter value={filterCreated} onChange={setFilterCreated} />
+                    </BugFilter>
+                    <BugFilter label="Пользователь">
+                      <Input value={filterUserName ?? ''} allowClear onChange={e => setFilterUserName(e.target.value || null)} />
+                    </BugFilter>
+                    <BugFilter label="Обращение">
+                      <Input value={filterText ?? ''} allowClear onChange={e => setFilterText(e.target.value || null)} />
+                    </BugFilter>
+                    {isAdmin && (
+                      <BugFilter label="Внутренний комментарий">
+                        <Input value={filterComment ?? ''} allowClear onChange={e => setFilterComment(e.target.value || null)} />
+                      </BugFilter>
+                    )}
+                    <BugFilter label="Ответ">
+                      <Input value={filterResult ?? ''} allowClear onChange={e => setFilterResult(e.target.value || null)} />
+                    </BugFilter>
+                    <BugFilter label="Статус">
+                      <Select
+                        value={filterStatus}
+                        onChange={setFilterStatus}
+                        popupMatchSelectWidth={240}
+                        options={getStatusConfig().map(({ id, text }) => ({ value: id, label: text }))}
+                      />
+                    </BugFilter>
+                    <BugFilter label="Дата завершения">
+                      <DateRangeFilter value={filterFinish} onChange={setFilterFinish} />
+                    </BugFilter>
                   </div>
-                  <div className={'sa-bug-table-cell'}>
-                    <div>
-                        <DatePicker.RangePicker
-                          value={filterCreated}
-                          onChange={setFilterCreated}
-                          allowClear
-                        />
-                    </div>
-                  </div>
-                  <div className={'sa-bug-table-cell'}>
-                    <div>
-                        <Input 
-                          value={filterUserName || ''}
-                          onChange={(e) => setFilterUserName(e.target.value || null)}
-                          placeholder="Имя пользователя"
-                          allowClear
-                        />
-                    </div>
-                  </div>
-                  <div className={'sa-bug-table-cell'}>
-                    <div>
-                        <Input 
-                          value={filterText || ''}
-                          onChange={(e) => setFilterText(e.target.value || null)}
-                          placeholder="Текст заявки"
-                          allowClear
-                        />
-                    </div>
-                  </div>
-                  {isAdmin && (
-                    <div className={'sa-bug-table-cell'}>
-                      <div>
-                          <Input 
-                            value={filterComment || ''}
-                            onChange={(e) => setFilterComment(e.target.value || null)}
-                            placeholder="Коммент своим"
-                            allowClear
-                          />
-                      </div>
-                    </div>
-                  )}
-                  <div className={'sa-bug-table-cell'}>
-                    <div>
-                        <Input 
-                          value={filterResult || ''}
-                          onChange={(e) => setFilterResult(e.target.value || null)}
-                          placeholder="Текст ответа"
-                          allowClear
-                        />
-                    </div>
-                  </div>
-                  
-                  <div className={'sa-bug-table-cell'}>
-                    <div>
-                        <Select 
-                          value={filterStatus}
-                          onChange={setFilterStatus}
-                        
-                          style={{width: '100%'}}
-                          placeholder="Все статусы"
-                          options={getStatusConfig().map((opt, index) => ({
-                            value: index,  // или opt.id если добавите в statusConfig
-                            label: opt.text,
-                          }))}
-                        />
-                    </div>
-                  </div>
-                  <div className={'sa-bug-table-cell'}>
-                    <div>
-                        <DatePicker.RangePicker
-                          value={filterFinish}
-                          onChange={setFilterFinish}
-                          allowClear
-                        />
-                    </div>
-                    </div>
-                  </div>
-              </div>
-              <div className={'sa-bug-table-body-wrap'} ref={scrollRef}>
-							<div className={'sa-bug-table-body'}>
+                </div>
+                <div className={'sa-bug-table-body'}>
                 {bugReports?.map((item) => (
                   <BugModalRow
                     key={'bima_tem_' + item.id}                // добавьте уникальный ключ
@@ -621,16 +564,9 @@ useEffect(() => {
                     call_to_unfocus={callToUnFocusOthers}
                   />
                 ))}
-                {bugReports?.length === 0 ? (
-                  <Empty />
-                ):('')}
-              
-								{/* Table with bug reports */}
-                
-
-
-
-							    </div>
+                {bugReports?.length === 0 && <Empty description="Обращений не найдено" />}
+                </div>
+              </div>
                 <div className={'sa-bug-table-footer'}>
 								<Form
 									form={form}
@@ -656,16 +592,13 @@ useEffect(() => {
 											/>
 										</Form.Item></div>
 										<Form.Item>
-											<Button htmlType="submit" ghost color={'default'} title="Отправить на сервер">
-												<PaperAirplaneIcon height={'32px'} />
+											<Button type="primary" htmlType="submit" title="Отправить обращение" aria-label="Отправить обращение">
+												<PaperAirplaneIcon height={20} />
 											</Button>
 										</Form.Item>
 									</div>
 								</Form>
                 </div>
-                </div>
-							<div>
-							</div>
 						</div>
 					</TabPane>
 
@@ -714,7 +647,7 @@ useEffect(() => {
                     </Form.List>
                     <Form.Item>
                       <Button type="primary" htmlType="submit">
-                        Отправить <PaperAirplaneIcon height={'32px'} />
+                        Отправить <PaperAirplaneIcon height={20} />
                       </Button> 
                     </Form.Item>
                   </Form>
