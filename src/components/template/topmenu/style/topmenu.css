@@ -127,10 +127,6 @@ html[data-page-theme="main"] .sa-topmenu-select {
 	width: 148px;
 }
 
-html[data-page-theme="main"] .sa-topmenu-select-control--theme .sa-topmenu-select {
-	width: 116px;
-}
-
 html[data-page-theme="main"] .sa-topmenu-user {
 	cursor: pointer;
 	display: inline-flex;

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import TextArea from "antd/es/input/TextArea";
 import { Button, Modal, Select, Space, Table, Tooltip } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
@@ -17,7 +17,13 @@ const DataParser = ({
     specificationModels,
 }) => {
     const [value, setValue] = useState("");
-    const [addition, setAddition] = useState([]);
+    const gutterRef = useRef(null);
+    const lineCount = value.split('\n').length;
+    const lineNumbers = useMemo(
+        () => Array.from({ length: lineCount }, (_, index) => index + 1).join('\n'),
+        [lineCount],
+    );
+    const [result, setResult] = useState(null);
     const [recognitionMethod, setRecognitionMethod] = useState(RECOGNITION_METHODS.FROM_TEXT);
     const specificationModelIds = useMemo(
         () => new Set((specificationModels ?? []).map((model) => Number(model.model_id))),
@@ -68,7 +74,7 @@ const DataParser = ({
         });
 
         searchable.sort((a, b) => b.key.length - a.key.length);
-        return { exact, searchable };
+        return { exact, searchable, matches: new Map() };
     }, [models]);
 
     // Поиск модели по названию
@@ -90,11 +96,14 @@ const DataParser = ({
         const exactModel = modelIndex.exact.get(normalizedLine);
         if (exactModel) return exactModel;
 
+        const input = translitHomoglyphs(line.toLowerCase());
+        const compact = input.replace(/\s+/gu, '');
         return modelIndex.searchable.find(({ key }) => {
+            if (!compact.includes(key)) return false;
             const pattern = [...key].map((char) => char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*');
             // Не принимать часть другого артикула за точное совпадение.
             return new RegExp(`(?:^|[^a-zа-яё0-9-])${pattern}(?=$|[^a-zа-яё0-9-])`, 'iu')
-                .test(translitHomoglyphs(line.toLowerCase()));
+                .test(input);
         })?.model ?? null;
     };
 
@@ -181,12 +190,19 @@ const DataParser = ({
         if (!line.trim()) return null;
 
         const parts = cleaned.split(/\s+/u);
-        const matchedModel = getModelFromLine(cleaned);
+        let match = modelIndex.matches.get(cleaned);
+        if (!match) {
+            const exact = getModelFromLine(cleaned);
+            match = { exact, suggestion: exact ? null : getClosestModel(cleaned) };
+            // Ограничиваем размер кеша при редактировании больших списков.
+            if (modelIndex.matches.size >= 2000) modelIndex.matches.clear();
+            modelIndex.matches.set(cleaned, match);
+        }
+        const { exact: matchedModel, suggestion } = match;
         const parsedLine = splitModelAndCount(line);
 
         const mod = {
             errorname: true,
-            key: generateUUID(),
             num: index + 1,
             name: parsedLine.name || line.trim(),
             source: line.trim(),
@@ -205,7 +221,6 @@ const DataParser = ({
             return mod;
         }
 
-        const suggestion = getClosestModel(cleaned);
         if (suggestion) {
             return { ...mod, name: suggestion.name, id: suggestion.id,
                 currency: suggestion.currency, errorname: false, matchStatus: 'suggested' };
@@ -406,23 +421,92 @@ const DataParser = ({
         }).filter(Boolean);
     };
 
+    const addition = value && result ? result.rows : [];
+    const pending = Boolean(value) && (
+        result?.value !== value || result?.method !== recognitionMethod || result?.index !== modelIndex
+    );
+
     useEffect(() => {
-        if (!value || !recognitionMethod) {
-            setAddition([]);
-            return;
-        }
+        if (!openModal || !pending) return;
 
-        setAddition(recognitionMethod === RECOGNITION_METHODS.FROM_TABLE
-            ? parseTableValue(value)
-            : parseRawValue(value));
-    }, [value, modelIndex, openModal, recognitionMethod]);
+        const timer = setTimeout(() => {
+            const rows = recognitionMethod === RECOGNITION_METHODS.FROM_TABLE
+                ? parseTableValue(value)
+                : parseRawValue(value);
+            rows.forEach((row, index) => {
+                const previous = result?.rows[index];
+                row.key = previous?.source === row.source ? previous.key : generateUUID();
+            });
+            setResult({ value, method: recognitionMethod, index: modelIndex, rows });
+        }, 200);
+        return () => clearTimeout(timer);
+    }, [value, modelIndex, openModal, recognitionMethod, pending, result]);
 
-    // Обработчик ввода
-    const onChange = (e) => {
-        const val = e.target.value;
-        setValue(val);
-    };
+    return (
+        <Modal
+            title="Анализ сырых данных"
+            centered
+            width={1200}
+            className="data-parser-modal"
+            open={openModal}
+            onCancel={closeModal}
+            footer={(
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+                    <Select
+                        value={recognitionMethod}
+                        onChange={setRecognitionMethod}
+                        placeholder="Выберите формат"
+                        style={{ width: 190, textAlign: 'left' }}
+                        options={[
+                            { value: RECOGNITION_METHODS.FROM_TEXT, label: 'Из текста' },
+                            { value: RECOGNITION_METHODS.FROM_TABLE, label: 'Из таблицы' },
+                        ]}
+                    />
+                    <Space>
+                        <Button onClick={closeModal}>Отмена</Button>
+                        <Button
+                            type="primary"
+                            disabled={pending || !recognitionMethod || addition.length === 0}
+                            onClick={() => addParseModels(addition)}
+                        >
+                            Заменить спецификацию
+                        </Button>
+                    </Space>
+                </div>
+            )}
+        >
+            <div className="dataParser__container">
+                <div className="dataParser__container__text">
+                    <div className="dataParser__numbers" aria-hidden="true">
+                        <div ref={gutterRef}>{lineNumbers}</div>
+                    </div>
+                    <TextArea
+                        wrap="off"
+                        onScroll={(event) => {
+                            gutterRef.current.style.transform = `translateY(-${event.currentTarget.scrollTop}px)`;
+                        }}
+                        value={value}
+                        onChange={(event) => setValue(event.target.value)}
+                        placeholder={!recognitionMethod
+                            ? "Сначала выберите формат данных внизу окна"
+                            : recognitionMethod === RECOGNITION_METHODS.FROM_TABLE
+                                ? "Вставьте сюда скопированные строки или ячейки таблицы"
+                                : "Вставьте сюда текст: одна позиция на строку"}
+                    />
+                </div>
+                <div className="dataParser__container__table" inert={pending} aria-busy={pending}>
+                    <ResultsTable
+                        addition={addition}
+                        specificationModelIds={specificationModelIds}
+                        addSingleParseModel={addSingleParseModel}
+                    />
+                </div>
+            </div>
+        </Modal>
+    );
+};
 
+const ResultsTable = React.memo(function ResultsTable({ addition, specificationModelIds, addSingleParseModel }) {
     const columns = [
         {
             title: "№",
@@ -492,63 +576,15 @@ const DataParser = ({
     ];
 
     return (
-        <Modal
-            title="Анализ сырых данных"
-            centered
-            width={1200}
-            className="data-parser-modal"
-            open={openModal}
-            onCancel={closeModal}
-            footer={(
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-                    <Select
-                        value={recognitionMethod}
-                        onChange={setRecognitionMethod}
-                        placeholder="Выберите формат"
-                        style={{ width: 190, textAlign: 'left' }}
-                        options={[
-                            { value: RECOGNITION_METHODS.FROM_TEXT, label: 'Из текста' },
-                            { value: RECOGNITION_METHODS.FROM_TABLE, label: 'Из таблицы' },
-                        ]}
-                    />
-                    <Space>
-                        <Button onClick={closeModal}>Отмена</Button>
-                        <Button
-                            type="primary"
-                            disabled={!recognitionMethod || addition.length === 0}
-                            onClick={() => addParseModels(addition)}
-                        >
-                            Заменить спецификацию
-                        </Button>
-                    </Space>
-                </div>
-            )}
-        >
-            <div className="dataParser__container">
-                <div className="dataParser__container__text">
-                    <TextArea
-                        rows={32}
-                        value={value}
-                        onChange={onChange}
-                        placeholder={!recognitionMethod
-                            ? "Сначала выберите формат данных внизу окна"
-                            : recognitionMethod === RECOGNITION_METHODS.FROM_TABLE
-                                ? "Вставьте сюда скопированные строки или ячейки таблицы"
-                                : "Вставьте сюда текст: одна позиция на строку"}
-                    />
-                </div>
-                <div className="dataParser__container__table">
-                    <Table
-                        dataSource={addition}
-                        columns={columns}
-                        size="small"
-                        pagination={false}
-                        rowKey="key"
-                    />
-                </div>
-            </div>
-        </Modal>
+        <Table
+            dataSource={addition}
+            columns={columns}
+            size="small"
+            pagination={false}
+            scroll={{ y: 'calc(var(--parser-height) - var(--ui-heading-height, 40px) - 2px)' }}
+            rowKey="key"
+        />
     );
-};
+});
 
 export default DataParser;

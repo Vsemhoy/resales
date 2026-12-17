@@ -21,7 +21,7 @@ import {
 } from '@ant-design/icons';
 import LogoArstel, { LogoArstelLight } from '../../../assets/Comicon/Logos/LogoArstel';
 import LogoRondo, { LogoRondoLight } from '../../../assets/Comicon/Logos/LogoRondo';
-import {Avatar, Button, Dropdown, Select} from 'antd';
+import {Avatar, Button, Dropdown} from 'antd';
 import { ShortName } from '../../helpers/TextHelpers';
 import {
 	ArrowTopRightOnSquareIcon,
@@ -334,7 +334,6 @@ const TopMenu = (props) => {
 	const progressItem = useOrganizationViewProgressItem(userdata?.user);
 	const userMenuItems = [
 		...(progressItem ? [progressItem] : []),
-  { key: 'page-theme', label: <span>Тема страницы <Select size="small" aria-label="Тема страницы" value={props.pageTheme || 'classic'} options={[{value:'classic',label:'Классическая'},{value:'main',label:'Общая'}]} onChange={props.onPageThemeChange} onClick={(event) => event.stopPropagation()} /></span> },
 		{
 			key: 'status',
 			label: 'Статус: Онлайн',

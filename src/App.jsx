@@ -1,5 +1,4 @@
 import './App.css';
-import { PageThemeContext } from './context/PageThemeContext';
 
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
@@ -21,9 +20,7 @@ import BidListPage from './modules/BID_LIST/BidListPage';
 import BidPage from './modules/BID_PAGE/BidPage';
 import BidPdfCreator from './modules/BID_PAGE/components/print/BidPdfCreator';
 import Price from './modules/PRICE/Price';
-import CuratorPage from './modules/CURATOR/CuratorPage';
 import CuratorPageMain from './modules/CURATOR/CuratorPage.main.jsx';
-import EngineerListPage from './modules/ENGINEER_LIST/EngineerListPage';
 import EngineerListPageMain from './modules/ENGINEER_LIST/EngineerListPage.main.jsx';
 import EngineerPage from './modules/ENGINEER_PAGE/EngineerPage';
 import AntdIconsPage from './modules/DEV/Icons/AntdIconsPage';
@@ -47,7 +44,6 @@ import dayjs from "dayjs";
 import BidPdfPage from "./modules/BID_PDF_PAGE/BidPdfPage";
 import OrgPage from './modules/ORG_PAGE/OrgPage';
 import LocalLogger from './modules/EXT/LOCAL_LOGGER/LocalLoggerPage';
-import CuratorPageNEW from "./modules/CURATOR/CuratorPage";
 import SomaPdfListPage from "./modules/SOMA_PDF_LIST/SomaPdfListPage"
 
 import CalendarPage from './modules/CALENDAR2/CalendarPage';
@@ -59,15 +55,6 @@ import HelpPage from './modules/HELP/HelpPage';
 import ManagerSubstitutionsPage from './modules/MANAGER_SUBSTITUTIONS/ManagerSubstitutionsPage';
 
 const DEFAULT_PAGE_TITLE = 'Отдел продаж';
-const PAGE_THEME_STORAGE_KEY = 'resales-page-theme';
-
-const getInitialPageTheme = () => {
-    try {
-        return window.localStorage.getItem(PAGE_THEME_STORAGE_KEY) === 'main' ? 'main' : 'classic';
-    } catch (error) {
-        return 'classic';
-    }
-};
 
 const PAGE_TITLE_RULES = [
     { path: /^\/manager-substitutions$/, title: 'Замещения менеджеров' },
@@ -110,34 +97,6 @@ export const App = () => {
 	const [userdata, setUserdata] = useState({});
 	const [pageLoaded, setPageLoaded] = useState(false);
 	const [topRole, setTopRole] = useState('');
-    const [pageTheme, setPageTheme] = useState(getInitialPageTheme);
-
-    const handlePageThemeChange = (theme) => {
-        if (theme === pageTheme) return;
-        try {
-            window.localStorage.setItem(PAGE_THEME_STORAGE_KEY, theme);
-        } catch (error) {
-            setPageTheme(theme);
-            return;
-        }
-        window.location.reload();
-    };
-
-    useEffect(() => {
-        const root = document.documentElement;
-        if (pageTheme === 'main') {
-            root.setAttribute('data-page-theme', 'main');
-        } else {
-            root.removeAttribute('data-page-theme');
-        }
-
-        try {
-            window.localStorage.setItem(PAGE_THEME_STORAGE_KEY, pageTheme);
-        } catch (error) {
-            // The selected theme still applies for this session when storage is unavailable.
-        }
-    }, [pageTheme]);
-
     const [isAlertVisibleKey, setIsAlertVisibleKey] = useState(0);
     const [alertInfo, setAlertInfo] = useState({
         message: '',
@@ -209,7 +168,7 @@ export const App = () => {
     };
 
 	return (
-		<PageThemeContext.Provider value={pageTheme}><UserDataProvider>
+		<UserDataProvider>
             <ResalesWebSocketProvider url={!PRODMODE ? `http://localhost:${BFF_PORT}` : `${HTTP_HOST}:${BFF_PORT}`}>
                 <ChatSocketProvider url={!PRODMODE ? `http://localhost:${BFF_PORT}` : `${HTTP_HOST}:${BFF_PORT}`}>
                     <BrowserRouter basename={BASE_NAME}>
@@ -217,8 +176,6 @@ export const App = () => {
                         <div className={'app'}>
                             <TopMenu changed_user_data={() => get_userdata()}
                                      onNewAlert={updateAlert}
-                                     pageTheme={pageTheme}
-                                     onPageThemeChange={handlePageThemeChange}
                                      userdata={userdata}
                             />
                             <div>
@@ -236,7 +193,7 @@ export const App = () => {
                                     <Route path="/orgs" element={<OrgListPage userdata={userdata} />} />
                                     <Route
                                         path="/projects"
-                                        element={pageTheme === 'main' ? <ProjectListPage userdata={userdata} /> : <Navigate to="/orgs" replace />}
+                                        element={<ProjectListPage userdata={userdata} />}
                                     />
 
                                     <Route
@@ -305,10 +262,10 @@ export const App = () => {
 
                                     <Route
                                         path={'/curator'}
-                                        element={pageTheme === 'main' ? <CuratorPageMain userdata={userdata} /> : <CuratorPage userdata={userdata} />}
+                                        element={<CuratorPageMain userdata={userdata} />}
                                     />
 
-                                    <Route path="/curator_new" element={pageTheme === 'main' ? <CuratorPageMain userdata={userdata} /> : <CuratorPageNEW userdata={userdata} />} />
+                                    <Route path="/curator_new" element={<CuratorPageMain userdata={userdata} />} />
 
                                     <Route path={'/regtown'} element={<Regtown userdata={userdata} />} />
                                     <Route path="/regtown" element={<Regtown userdata={userdata} />} />
@@ -316,9 +273,9 @@ export const App = () => {
 
                                     <Route
                                         path={'/engine/specs'}
-                                        element={pageTheme === 'main' ? <EngineerListPageMain userdata={userdata} /> : <EngineerListPage userdata={userdata} />}
+                                        element={<EngineerListPageMain userdata={userdata} />}
                                     />
-                                    <Route path="/engineer" element={pageTheme === 'main' ? <EngineerListPageMain userdata={userdata} /> : <EngineerListPage userdata={userdata} />} />
+                                    <Route path="/engineer" element={<EngineerListPageMain userdata={userdata} />} />
 
                                     <Route
                                         path={'/engineer/:bidId'}
@@ -382,6 +339,6 @@ export const App = () => {
                     </BrowserRouter>
                 </ChatSocketProvider>
             </ResalesWebSocketProvider>
-		</UserDataProvider></PageThemeContext.Provider>
+		</UserDataProvider>
 	);
 };

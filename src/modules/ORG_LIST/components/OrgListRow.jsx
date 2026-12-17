@@ -30,6 +30,8 @@ import { values } from 'lodash';
 import HighlightText from '../../../components/helpers/HighlightText';
 import {InfoCircleOutlined, ProjectOutlined} from "@ant-design/icons";
 
+const DETAILS_TITLE = 'Есть второе название или фирмы/плательщики';
+
 const OrgListRow = (props) => {
 	const { updateURL, getCurrentParamsString, getFullURLWithParams } = useURLParams();
 	const navigate = useNavigate();
@@ -43,9 +45,7 @@ const OrgListRow = (props) => {
 
 	const [userdata, setUserdata] = useState(null);
 
-	const [filterName, setFilterName] = useState(null);
-
-	const [matchRequisite,  setMatchRequisite]  = useState(false);
+	const filterName = props.filter_name?.trim() || '';
 	const [matchSubcompany, setmatchSubcompany] = useState(false);
 
 	const [busyModers, setBusyModers] = useState(null);
@@ -89,18 +89,10 @@ const antiTruncateText = (text, maxLength = 200) => {
   return text.length > maxLength ? text.slice(maxLength, text.length): '';
 };
 
-	useEffect(() => {
-		if (props.filter_name){
-			setFilterName(props.filter_name);
-		} else {
-			setFilterName(null);
-		}
-	}, [props.filter_name]);
-
-
-
-
 	const [orgData, setOrgData] = useState(props.data);
+	const query = filterName.toLowerCase();
+	const matchRequisite = !!query && orgData.requisites?.some(({ name }) => name?.toLowerCase().includes(query));
+	const matchDetails = matchRequisite || (!!query && orgData.middlename?.toLowerCase().includes(query));
 	
 	useEffect(() => {
 		if (orgData){
@@ -245,7 +237,6 @@ const antiTruncateText = (text, maxLength = 200) => {
 	}, [filterName]);
 
 	const setRequizMenu = () => {
-	setMatchRequisite(false);
 		let arrm = [];
 		if (orgData.requisites?.length > 0){
 				arrm.push({
@@ -257,9 +248,6 @@ const antiTruncateText = (text, maxLength = 200) => {
 				for (let i = 0; i < orgData.requisites?.length; i++) {
 					const subco = orgData.requisites[i];
 					
-					if (subco.name && filterName?.trim() && subco.name?.toLowerCase().includes(filterName?.trim().toLowerCase())){
-						setMatchRequisite(true);
-					}
 					arrm.push({
 									key: "Subcor_" + subco.id,
 									value: subco.name,
@@ -536,8 +524,9 @@ const antiTruncateText = (text, maxLength = 200) => {
 										</NavLink>
 										{(orgData.middlename || orgData.requisites?.length > 0) && (
 											<InfoCircleOutlined
-												className="sa-org-name-details-icon"
-												aria-label="Есть второе название или фирмы-плательщики"
+												className={`sa-org-name-details-icon${matchDetails ? ' is-match' : ''}`}
+												title={DETAILS_TITLE}
+												aria-label={DETAILS_TITLE}
 											/>
 										)}
 									</div>

@@ -355,14 +355,8 @@
 	background-color: var(--table-background-color);
 	transition: all 0.2s;
 }
-.sa-org-collapse-item:hover .sa-org-collpase-header {
+.sa-org-collapse-item .sa-org-collpase-header:hover {
 	background-color: var(--row-hovered-bg-color);
-}
-.sa-org-collapse-item:hover .sa-org-collapse-item .sa-org-collpase-header {
-	background-color: white;
-}
-.sa-org-collapse-item .sa-org-collapse-item:hover .sa-org-collpase-header {
-	background-color: var(--table-second-row-color);
 }
 
 /* :not(.sa-org-person-row) */
@@ -561,10 +555,6 @@
 }
 .sa-org-section-label {
 	font-weight: 500;
-}
-
-.sa-org-main-collapse-item:hover .sa-org-collpase-header {
-	background-color: #ecebeb;;
 }
 
 .sa-me-curator svg {
