@@ -226,31 +226,8 @@ html[data-page-theme="main"] .sa-org-table-scroll-area .sa-table-box-stack .sa-t
 }
 
 html[data-page-theme="main"] .sa-org-table-scroll-area .sa-org-list-row-name-midname {
-	display: none;
-}
-
-html[data-page-theme="main"] .sa-org-table-scroll-area .sa-org-list-row-name-name {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-}
-
-html[data-page-theme="main"] .sa-org-table-scroll-area .sa-org-list-row-name-name > a {
-	flex: 1;
-	min-width: 0;
-}
-
-html[data-page-theme="main"] .sa-org-name-details-icon {
-	flex: none;
-	margin-left: auto;
-	color: var(--ui-heading-bg);
-}
-
-html[data-page-theme="main"] .sa-org-name-details-icon.is-match {
-	color: #874d00;
-	background: #ffd666;
-	border-radius: 50%;
-	box-shadow: 0 0 0 2px #ffd666;
+	padding-top: 0;
+	line-height: 1.25;
 }
 
 html[data-page-theme="main"] .sa-org-id-content {
