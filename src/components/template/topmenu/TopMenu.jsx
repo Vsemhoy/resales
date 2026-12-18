@@ -1,3 +1,5 @@
+import ClassicView from './TopMenu.classic.jsx';
+import { usePageTheme } from '../../../context/PageThemeContext';
 import React, { useCallback, useEffect, useState, useRef } from 'react';
 import CurrencyMonitorBar from '../CURRENCYMONITOR/CurrencyMonitorBar';
 import ChatBtn from '../../../modules/CHAT/components/ChatBtn';
@@ -14,6 +16,7 @@ import {
 	EllipsisOutlined,
 	CalendarOutlined,
 	BankOutlined,
+	BgColorsOutlined,
 	CloseCircleOutlined,
 	DownOutlined,
 	EnvironmentOutlined,
@@ -326,6 +329,10 @@ const TopMenu = (props) => {
 		.filter((company) => Number(company.id) > 1)
 		.map((company) => ({ value: Number(company.id), label: company.name }));
 	const activeCompanyId = Number(userdata?.user?.active_company);
+	const pageThemeOptions = [
+		{ value: 'classic', label: 'Классическая' },
+		{ value: 'main', label: 'Общая' },
+	];
 
 	const salesRoles = [
 		{ value: 1, label: 'Менеджер', acl: 89 },
@@ -388,6 +395,24 @@ const TopMenu = (props) => {
 				),
 			}]
 			: []),
+		{
+			key: 'theme-select',
+			className: 'sa-topmenu-user-menu-control-item',
+			label: (
+				<div className="sa-topmenu-select-control sa-topmenu-select-control--theme" onClick={(event) => event.stopPropagation()}>
+					<span className="sa-user-setting-label"><BgColorsOutlined /> Тема страницы</span>
+					<Select
+						aria-label="Тема страницы"
+						className="sa-topmenu-select"
+						size="small"
+						value={props.pageTheme || 'classic'}
+						options={pageThemeOptions}
+						getPopupContainer={(triggerNode) => triggerNode.parentElement}
+						onChange={props.onPageThemeChange}
+					/>
+				</div>
+			),
+		},
 		{
 			key: `${HTTP_HOST}/logout`,
 			label: <NavLink to={`${HTTP_HOST}/logout`}>Выйти</NavLink>,
@@ -592,4 +617,8 @@ const TopMenu = (props) => {
 	);
 };
 
-export default TopMenu;
+const ThemedTopMenu = (props) => {
+ const theme = usePageTheme();
+ return theme === 'main' ? <TopMenu {...props} /> : <ClassicView {...props} />;
+};
+export default ThemedTopMenu;
