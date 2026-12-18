@@ -28,9 +28,7 @@ import {BASE_ROUTE, CSRF_TOKEN, HTTP_ROOT, PRODMODE, ROUTE_PREFIX} from '../../.
 import { PROD_AXIOS_INSTANCE } from '../../../config/Api';
 import { values } from 'lodash';
 import HighlightText from '../../../components/helpers/HighlightText';
-import {InfoCircleOutlined, ProjectOutlined} from "@ant-design/icons";
-
-const DETAILS_TITLE = 'Есть второе название или фирмы/плательщики';
+import {ProjectOutlined} from "@ant-design/icons";
 
 const OrgListRow = (props) => {
 	const { updateURL, getCurrentParamsString, getFullURLWithParams } = useURLParams();
@@ -79,20 +77,9 @@ const OrgListRow = (props) => {
 		setUserdata(props.userdata);
 	}, [props.userdata]);
 
-const truncateText = (text, maxLength = 200) => {
-  if (!text) return '';
-  return text.length > maxLength ? text.slice(0, maxLength) : text;
-};
-
-const antiTruncateText = (text, maxLength = 200) => {
-  if (!text) return '';
-  return text.length > maxLength ? text.slice(maxLength, text.length): '';
-};
-
 	const [orgData, setOrgData] = useState(props.data);
 	const query = filterName.toLowerCase();
 	const matchRequisite = !!query && orgData.requisites?.some(({ name }) => name?.toLowerCase().includes(query));
-	const matchDetails = matchRequisite || (!!query && orgData.middlename?.toLowerCase().includes(query));
 	
 	useEffect(() => {
 		if (orgData){
@@ -515,41 +502,18 @@ const antiTruncateText = (text, maxLength = 200) => {
 											</div>) : null
 									}
 									placement='bottom'>
-
-
-					<div className='sa-org-list-row-name-name' title={orgData.name}>
+									<div className='sa-org-list-row-name-name' title={orgData.name}>
 										<NavLink
 											to={'/orgs/' + orgData.id + '?frompage=orgs&' + getCurrentParamsString()}>
 											<HighlightText text={orgData.name} highlight={filterName}/>
 										</NavLink>
-										{(orgData.middlename || orgData.requisites?.length > 0) && (
-											<InfoCircleOutlined
-												className={`sa-org-name-details-icon${matchDetails ? ' is-match' : ''}`}
-												title={DETAILS_TITLE}
-												aria-label={DETAILS_TITLE}
-											/>
-										)}
 									</div>
-
-									{orgData.middlename ? (
-										<div className={'sa-org-list-row-name-midname'}>{orgData.middlename ? (
-											<div><HighlightText text={truncateText(orgData.middlename, 55)}
-																highlight={filterName}/>{antiTruncateText(orgData.middlename, 55) ? (
-												<>
-													{(orgData?.middlename && filterName && orgData.middlename?.toLowerCase().includes(filterName?.toLowerCase())) ? (
-														<span className='sa-text-higlighted'>...</span>
-													) : ('...')}
-												</>
-											) : ''}</div>
-										) : (
-											<div>
-												{/* {orgData.subcompanies?.length} суб-компании */}
-											</div>
-										)}</div>
-									) : ""}
 								</Tooltip>
-
-
+								{orgData.middlename && (
+									<div className="sa-org-list-row-name-midname">
+										<HighlightText text={orgData.middlename} highlight={filterName}/>
+									</div>
+								)}
 							</div>
 
 
