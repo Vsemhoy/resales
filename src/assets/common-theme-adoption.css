@@ -189,9 +189,8 @@ html[data-page-theme="main"] .sa-org-table-column-header--icon svg {
 html[data-page-theme="main"] .sa-org-table-scroll-area .sa-table-box-stack .sa-table-box-orgs {
 	box-shadow: none;
 	border-left: 1px solid var(--ui-divider);
-	height: var(--ui-row-height);
-	min-height: var(--ui-row-height);
-	grid-auto-rows: var(--ui-row-height);
+	height: auto;
+	grid-auto-rows: auto;
 }
 
 html[data-page-theme="main"] .sa-org-list-page .sa-table-box-orgs {
@@ -204,10 +203,13 @@ html[data-page-theme="main"] .sa-org-list-page.sa-filer-opened .sa-table-box-org
 
 html[data-page-theme="main"] .sa-org-table-scroll-area .sa-table-box-stack .sa-table-box-orgs > .sa-table-box-cell {
 	min-width: 0;
+	height: auto;
+	/* Две строки текста и вертикальные отступы из --ui-cell-padding. */
+	min-height: calc(2lh + 4px);
 	display: flex;
 	align-items: center;
-	overflow: hidden;
-	white-space: nowrap;
+	white-space: normal;
+	overflow-wrap: anywhere;
 }
 
 html[data-page-theme="main"] .sa-org-list-page.sa-filer-opened .sa-table-box-orgs > .sa-table-box-cell:last-child {
@@ -221,9 +223,6 @@ html[data-page-theme="main"] .sa-org-table-scroll-area .sa-table-box-stack .sa-t
 	min-width: 0;
 	max-width: 100%;
 	padding: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
 }
 
 html[data-page-theme="main"] .sa-org-table-scroll-area .sa-org-list-row-name-midname {
@@ -239,9 +238,6 @@ html[data-page-theme="main"] .sa-org-table-scroll-area .sa-org-list-row-name-nam
 html[data-page-theme="main"] .sa-org-table-scroll-area .sa-org-list-row-name-name > a {
 	flex: 1;
 	min-width: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
 }
 
 html[data-page-theme="main"] .sa-org-name-details-icon {
